@@ -1,0 +1,6 @@
+{
+  "extends": "../../packages/config/typescript/workspace-package.json",
+  "include": [
+    "src/**/*.ts"
+  ]
+}

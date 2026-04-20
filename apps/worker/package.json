@@ -5,9 +5,12 @@
   "scripts": {
     "dev": "node -e \"console.log('TODO: scaffold the pg-boss worker service in P1-18.')\"",
     "build": "node -e \"console.log('TODO: add a real worker build in P1-18.')\"",
-    "lint": "node -e \"console.log('TODO: wire shared ESLint config in P1-11.')\"",
-    "typecheck": "node -e \"console.log('TODO: wire shared TypeScript config in P1-11.')\"",
-    "test": "node -e \"console.log('TODO: add worker tests once the service scaffold exists.')\"",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --config vitest.config.ts",
     "clean": "node -e \"console.log('Nothing to clean yet for @work-journal/worker.')\""
+  },
+  "devDependencies": {
+    "@work-journal/config": "workspace:*"
   }
 }

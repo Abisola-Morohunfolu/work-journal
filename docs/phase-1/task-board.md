@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M2 Repo Skeleton Running`
 
-Current recommended starting task: `P1-11`
+Current recommended starting task: `P1-12`
 
 Critical path active task: `none`
 
@@ -128,7 +128,7 @@ Next action: use the repo skeleton as the baseline for `P1-11` through `P1-18`
 
 ## P1-11 Establish shared config package
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`
 
@@ -136,7 +136,7 @@ Deliverable: reusable config for TypeScript, linting, formatting, and test defau
 
 Done when: apps and packages extend shared config instead of duplicating setup
 
-Next action: create `packages/config` and wire it into each workspace
+Next action: use `packages/config` as the shared baseline for TypeScript, ESLint, Prettier, and Vitest
 
 ## P1-12 Create shared domain package
 

@@ -14,6 +14,7 @@ Tasks finished:
 - `P1-06 Choose queue and worker runtime`
 - `P1-07 Choose deploy and environment strategy`
 - `P1-10 Initialize monorepo structure`
+- `P1-11 Establish shared config package`
 
 Task in progress:
 
@@ -27,14 +28,28 @@ Files created or changed:
 
 - `.gitignore`
 - `.nvmrc`
+- `.prettierignore`
+- `.prettierrc.cjs`
 - `package.json`
 - `pnpm-workspace.yaml`
 - `turbo.json`
 - `README.md`
 - `apps/*/package.json`
 - `apps/*/README.md`
+- `apps/*/eslint.config.mjs`
+- `apps/*/tsconfig.json`
+- `apps/*/vitest.config.ts`
+- `apps/*/src/index.ts`
 - `packages/*/package.json`
 - `packages/*/README.md`
+- `packages/*/eslint.config.mjs`
+- `packages/*/tsconfig.json`
+- `packages/*/vitest.config.ts`
+- `packages/*/src/index.ts`
+- `packages/config/eslint/base.mjs`
+- `packages/config/prettier/base.cjs`
+- `packages/config/typescript/*.json`
+- `packages/config/vitest/base.ts`
 - `docs/phase-1/decisions/README.md`
 - `docs/phase-1/decisions/p1-01-repo-tooling.md`
 - `docs/phase-1/decisions/p1-02-web-delivery-strategy.md`
@@ -69,7 +84,8 @@ Decisions made:
 - use `Drizzle ORM` with `node-postgres` and `drizzle-kit generate/migrate` as the database workflow
 - use `pg-boss` with a dedicated `apps/worker` Node service as the async job runtime
 - use `Expo EAS` for web/mobile delivery and `Railway` for API, worker, and PostgreSQL across `local`, `staging`, and `production`
+- use `packages/config` as the shared source of truth for TypeScript, ESLint, Prettier, and Vitest defaults
 
 Next action:
 
-- start `P1-11 Establish shared config package`
+- start `P1-12 Create shared domain package`

@@ -1,0 +1,7 @@
+{
+  "extends": "../../packages/config/typescript/expo-app.json",
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx"
+  ]
+}

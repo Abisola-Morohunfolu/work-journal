@@ -1,0 +1,7 @@
+{
+  "extends": "./typescript/workspace-package.json",
+  "include": [
+    "src/**/*.ts",
+    "vitest/**/*.ts"
+  ]
+}

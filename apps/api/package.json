@@ -5,9 +5,12 @@
   "scripts": {
     "dev": "node -e \"console.log('TODO: scaffold the Fastify API service in P1-17.')\"",
     "build": "node -e \"console.log('TODO: add a real API build in P1-17.')\"",
-    "lint": "node -e \"console.log('TODO: wire shared ESLint config in P1-11.')\"",
-    "typecheck": "node -e \"console.log('TODO: wire shared TypeScript config in P1-11.')\"",
-    "test": "node -e \"console.log('TODO: add API tests once the service scaffold exists.')\"",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --config vitest.config.ts",
     "clean": "node -e \"console.log('Nothing to clean yet for @work-journal/api.')\""
+  },
+  "devDependencies": {
+    "@work-journal/config": "workspace:*"
   }
 }
