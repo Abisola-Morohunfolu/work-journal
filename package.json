@@ -1,0 +1,28 @@
+{
+  "name": "work-journal",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": "22.x",
+    "pnpm": "10.x"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel --filter=@work-journal/mobile --filter=@work-journal/api --filter=@work-journal/worker",
+    "dev:web": "turbo run dev:web --filter=@work-journal/mobile",
+    "dev:mobile": "turbo run dev:mobile --filter=@work-journal/mobile",
+    "dev:api": "turbo run dev --filter=@work-journal/api",
+    "dev:worker": "turbo run dev --filter=@work-journal/worker",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "turbo run clean --parallel"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "turbo": "^2.0.0"
+  }
+}

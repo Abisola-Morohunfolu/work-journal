@@ -1,0 +1,75 @@
+# Phase 1 Session Log
+
+## Session Checkpoint
+
+Date: April 20, 2026
+
+Tasks finished:
+
+- `P1-01 Choose workspace and repo tooling`
+- `P1-02 Choose web delivery strategy`
+- `P1-03 Choose API framework`
+- `P1-04 Choose auth approach`
+- `P1-05 Choose ORM and migrations`
+- `P1-06 Choose queue and worker runtime`
+- `P1-07 Choose deploy and environment strategy`
+- `P1-10 Initialize monorepo structure`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- dependency installation and runnable app scaffolds still depend on switching the local machine to `Node 22.x LTS` and Corepack-managed pnpm
+
+Files created or changed:
+
+- `.gitignore`
+- `.nvmrc`
+- `package.json`
+- `pnpm-workspace.yaml`
+- `turbo.json`
+- `README.md`
+- `apps/*/package.json`
+- `apps/*/README.md`
+- `packages/*/package.json`
+- `packages/*/README.md`
+- `docs/phase-1/decisions/README.md`
+- `docs/phase-1/decisions/p1-01-repo-tooling.md`
+- `docs/phase-1/decisions/p1-02-web-delivery-strategy.md`
+- `docs/phase-1/decisions/p1-03-api-framework.md`
+- `docs/phase-1/decisions/p1-04-auth-approach.md`
+- `docs/phase-1/decisions/p1-05-orm-and-migrations.md`
+- `docs/phase-1/decisions/p1-06-queue-and-worker-runtime.md`
+- `docs/phase-1/decisions/p1-07-deploy-and-environment-strategy.md`
+- `docs/phase-0/architecture-adr.md`
+- `docs/phase-1/implementation-plan.md`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/README.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `node -v`
+- `pnpm -v`
+- `npm -v`
+- `corepack --version`
+
+Decisions made:
+
+- use `pnpm`
+- use `pnpm workspaces` plus `Turborepo`
+- target `Node 22.x LTS`
+- use `ESLint` plus `Prettier`
+- use `Vitest` as the default test runner baseline
+- use Expo web reuse through the universal Expo client for MVP web delivery
+- use `Fastify` as the API framework
+- use `Clerk` as the managed auth provider with bearer session tokens to the Fastify API
+- use `Drizzle ORM` with `node-postgres` and `drizzle-kit generate/migrate` as the database workflow
+- use `pg-boss` with a dedicated `apps/worker` Node service as the async job runtime
+- use `Expo EAS` for web/mobile delivery and `Railway` for API, worker, and PostgreSQL across `local`, `staging`, and `production`
+
+Next action:
+
+- start `P1-11 Establish shared config package`

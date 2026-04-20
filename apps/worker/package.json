@@ -1,0 +1,13 @@
+{
+  "name": "@work-journal/worker",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node -e \"console.log('TODO: scaffold the pg-boss worker service in P1-18.')\"",
+    "build": "node -e \"console.log('TODO: add a real worker build in P1-18.')\"",
+    "lint": "node -e \"console.log('TODO: wire shared ESLint config in P1-11.')\"",
+    "typecheck": "node -e \"console.log('TODO: wire shared TypeScript config in P1-11.')\"",
+    "test": "node -e \"console.log('TODO: add worker tests once the service scaffold exists.')\"",
+    "clean": "node -e \"console.log('Nothing to clean yet for @work-journal/worker.')\""
+  }
+}

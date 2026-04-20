@@ -1,0 +1,12 @@
+{
+  "name": "@work-journal/domain",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node -e \"console.log('TODO: create shared domain contracts in P1-12.')\"",
+    "lint": "node -e \"console.log('TODO: wire shared ESLint config in P1-11.')\"",
+    "typecheck": "node -e \"console.log('TODO: wire shared TypeScript config in P1-11 and P1-12.')\"",
+    "test": "node -e \"console.log('TODO: add domain tests once shared contracts exist.')\"",
+    "clean": "node -e \"console.log('Nothing to clean yet for @work-journal/domain.')\""
+  }
+}
