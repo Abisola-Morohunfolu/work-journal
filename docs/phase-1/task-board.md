@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M2 Repo Skeleton Running`
 
-Current recommended starting task: `P1-12`
+Current recommended starting task: `P1-13`
 
 Critical path active task: `none`
 
@@ -140,7 +140,7 @@ Next action: use `packages/config` as the shared baseline for TypeScript, ESLint
 
 ## P1-12 Create shared domain package
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`
 
@@ -148,7 +148,7 @@ Deliverable: `packages/domain` with enums, validation schemas, and shared reques
 
 Done when: clients and backend can import shared domain types from one place
 
-Next action: scaffold the package and add placeholder contracts for workspace, cluster, and summary resources
+Next action: use `packages/domain` as the shared baseline for workspace, cluster, and summary contracts
 
 ## P1-13 Create shared API client package
 

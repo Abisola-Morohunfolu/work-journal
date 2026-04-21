@@ -2,7 +2,7 @@
 
 ## Session Checkpoint
 
-Date: April 20, 2026
+Date: April 21, 2026
 
 Tasks finished:
 
@@ -15,6 +15,7 @@ Tasks finished:
 - `P1-07 Choose deploy and environment strategy`
 - `P1-10 Initialize monorepo structure`
 - `P1-11 Establish shared config package`
+- `P1-12 Create shared domain package`
 
 Task in progress:
 
@@ -22,7 +23,7 @@ Task in progress:
 
 Blockers:
 
-- dependency installation and runnable app scaffolds still depend on switching the local machine to `Node 22.x LTS` and Corepack-managed pnpm
+- repo commands pass under `nvm use 22.12.0`, but the default shell still resolves to `Node 20.x` and old global pnpm unless `nvm` is loaded first
 
 Files created or changed:
 
@@ -46,10 +47,13 @@ Files created or changed:
 - `packages/*/tsconfig.json`
 - `packages/*/vitest.config.ts`
 - `packages/*/src/index.ts`
+- `packages/domain/src/*.ts`
+- `packages/domain/src/*.test.ts`
 - `packages/config/eslint/base.mjs`
 - `packages/config/prettier/base.cjs`
 - `packages/config/typescript/*.json`
 - `packages/config/vitest/base.ts`
+- `pnpm-lock.yaml`
 - `docs/phase-1/decisions/README.md`
 - `docs/phase-1/decisions/p1-01-repo-tooling.md`
 - `docs/phase-1/decisions/p1-02-web-delivery-strategy.md`
@@ -85,7 +89,8 @@ Decisions made:
 - use `pg-boss` with a dedicated `apps/worker` Node service as the async job runtime
 - use `Expo EAS` for web/mobile delivery and `Railway` for API, worker, and PostgreSQL across `local`, `staging`, and `production`
 - use `packages/config` as the shared source of truth for TypeScript, ESLint, Prettier, and Vitest defaults
+- use `packages/domain` as the shared source of truth for workspace, cluster, and summary contracts
 
 Next action:
 
-- start `P1-12 Create shared domain package`
+- start `P1-13 Create shared API client package`

@@ -2,8 +2,15 @@
   "name": "@work-journal/domain",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cluster": "./src/cluster.ts",
+    "./summary": "./src/summary.ts",
+    "./workspace": "./src/workspace.ts"
+  },
   "scripts": {
-    "build": "node -e \"console.log('TODO: create shared domain contracts in P1-12.')\"",
+    "build": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --config vitest.config.ts",
@@ -11,5 +18,8 @@
   },
   "devDependencies": {
     "@work-journal/config": "workspace:*"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
   }
 }
