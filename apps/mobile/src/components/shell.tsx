@@ -16,6 +16,7 @@ import type { PropsWithChildren, ReactNode } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { usePlaceholderSession } from "../session/placeholder-session";
 import { toTextStyle, toViewStyle } from "../lib/native-styles";
 import type { SummaryType } from "../fixtures/journal";
 
@@ -45,9 +46,27 @@ export function ScreenShell({
   subtitle: string;
   title: string;
 }>) {
+  const session = usePlaceholderSession();
+
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={toViewStyle(screenStyles.container)}>
       <ScrollView contentContainerStyle={toViewStyle(screenStyles.content)} style={{ flex: 1 }}>
+        {session.status === "signed-in" ? (
+          <SurfaceCard
+            title={session.workspace.name}
+            meta={`Signed in placeholder • ${session.user.name}`}
+            tone="muted"
+          >
+            <BodyText>{session.workspace.description}</BodyText>
+            <View style={toViewStyle({ display: "flex", flexDirection: "row", flexWrap: "wrap", gap: 8 })}>
+              <Chip label={session.user.role} tone="accent" />
+              <Chip label={session.workspace.timezone} tone="neutral" />
+              <Chip label={session.workspace.syncStatus} tone="success" />
+            </View>
+            <MetaText>{session.user.email}</MetaText>
+          </SurfaceCard>
+        ) : null}
+
         <View style={toViewStyle(screenStyles.header)}>
           <Text style={toTextStyle(screenStyles.eyebrow)}>{eyebrow}</Text>
           <Text style={toTextStyle(screenStyles.title)}>{title}</Text>

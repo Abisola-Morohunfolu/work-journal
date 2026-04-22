@@ -4,18 +4,22 @@ import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-c
 
 import { workJournalLightTheme } from "@work-journal/ui";
 
+import { PlaceholderSessionProvider } from "../src/session/placeholder-session";
+
 export default function RootLayout() {
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <StatusBar style="dark" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: {
-            backgroundColor: workJournalLightTheme.colors.page
-          }
-        }}
-      />
+      <PlaceholderSessionProvider>
+        <StatusBar style="dark" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: {
+              backgroundColor: workJournalLightTheme.colors.page
+            }
+          }}
+        />
+      </PlaceholderSessionProvider>
     </SafeAreaProvider>
   );
 }

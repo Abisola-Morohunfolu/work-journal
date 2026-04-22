@@ -2,7 +2,7 @@
 
 ## Session Checkpoint
 
-Date: April 22, 2026
+Date: April 23, 2026
 
 Tasks finished:
 
@@ -19,6 +19,7 @@ Tasks finished:
 - `P1-13 Create shared API client package`
 - `P1-14 Create shared UI package`
 - `P1-15 Enable web shell through Expo web target`
+- `P1-16 Scaffold mobile app shell`
 
 Task in progress:
 
@@ -51,6 +52,8 @@ Files created or changed:
 - `apps/mobile/src/components/*.tsx`
 - `apps/mobile/src/fixtures/*.ts`
 - `apps/mobile/src/lib/*.ts`
+- `apps/mobile/src/session/*.tsx`
+- `apps/mobile/src/session/*.test.ts`
 - `packages/*/package.json`
 - `packages/*/README.md`
 - `packages/*/eslint.config.mjs`
@@ -107,7 +110,8 @@ Decisions made:
 - use `packages/api-client` as the shared source of truth for auth-aware typed API requests over the MVP resource surface
 - use `packages/ui` as the shared source of truth for theme tokens and cross-platform primitive style recipes
 - use Expo Router plus shared `@work-journal/ui` recipes for the first universal Today, Cluster Detail, and Summaries shell
+- use a placeholder signed-in session boundary in the Expo client until Clerk integration is wired in later Phase 1 work
 
 Next action:
 
-- start `P1-16 Scaffold mobile app shell`
+- start `P1-17 Scaffold API service`

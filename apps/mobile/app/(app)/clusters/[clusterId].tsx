@@ -10,9 +10,9 @@ import {
   ScreenShell,
   SectionHeader,
   SurfaceCard
-} from "../../src/components/shell";
-import { clusterById } from "../../src/fixtures/journal";
-import { toViewStyle } from "../../src/lib/native-styles";
+} from "../../../src/components/shell";
+import { clusterById } from "../../../src/fixtures/journal";
+import { toViewStyle } from "../../../src/lib/native-styles";
 
 export default function ClusterDetailRoute() {
   const { clusterId } = useLocalSearchParams<{ clusterId?: string }>();
@@ -81,3 +81,4 @@ export default function ClusterDetailRoute() {
     </ScreenShell>
   );
 }
+

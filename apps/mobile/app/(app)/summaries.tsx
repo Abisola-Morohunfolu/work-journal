@@ -9,8 +9,8 @@ import {
   SectionHeader,
   SummaryTypeTabs,
   SurfaceCard
-} from "../src/components/shell";
-import { summaryByType, type SummaryType } from "../src/fixtures/journal";
+} from "../../src/components/shell";
+import { summaryByType, type SummaryType } from "../../src/fixtures/journal";
 
 function resolveSummaryType(value: string | string[] | undefined): SummaryType {
   if (value === "standup" || value === "weekly") {
@@ -59,3 +59,4 @@ export default function SummariesRoute() {
     </ScreenShell>
   );
 }
+

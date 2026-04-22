@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M2 Repo Skeleton Running`
 
-Current recommended starting task: `P1-16`
+Current recommended starting task: `P1-17`
 
 Critical path active task: `none`
 
@@ -188,7 +188,7 @@ Next action: extend the same universal shell for mobile-specific launch and sign
 
 ## P1-16 Scaffold mobile app shell
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`, `P1-11`, `P1-14`
 
@@ -196,7 +196,7 @@ Deliverable: `apps/mobile` with Expo, base navigation, and signed-in placeholder
 
 Done when: the mobile shell starts locally and renders the main app scaffold
 
-Next action: scaffold the app and add placeholder routes for the three core screens
+Next action: use the signed-in placeholder shell as the client baseline while `P1-17` scaffolds the API service
 
 ## P1-17 Scaffold API service
 
