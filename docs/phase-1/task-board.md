@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M2 Repo Skeleton Running`
 
-Current recommended starting task: `P1-15`
+Current recommended starting task: `P1-16`
 
 Critical path active task: `none`
 
@@ -176,7 +176,7 @@ Next action: consume `packages/ui` from the universal client shell for placehold
 
 ## P1-15 Enable web shell through Expo web target
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`, `P1-11`, `P1-14`
 
@@ -184,7 +184,7 @@ Deliverable: web shell running from the universal Expo client with browser-compa
 
 Done when: the Expo app starts on web locally and renders the main app scaffold in the browser
 
-Next action: enable Expo web support and wire placeholder navigation for Today, Cluster Detail, and Summaries
+Next action: extend the same universal shell for mobile-specific launch and signed-in placeholder state in `P1-16`
 
 ## P1-16 Scaffold mobile app shell
 

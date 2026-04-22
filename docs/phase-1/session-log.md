@@ -18,6 +18,7 @@ Tasks finished:
 - `P1-12 Create shared domain package`
 - `P1-13 Create shared API client package`
 - `P1-14 Create shared UI package`
+- `P1-15 Enable web shell through Expo web target`
 
 Task in progress:
 
@@ -43,6 +44,13 @@ Files created or changed:
 - `apps/*/tsconfig.json`
 - `apps/*/vitest.config.ts`
 - `apps/*/src/index.ts`
+- `apps/mobile/app/**/*.tsx`
+- `apps/mobile/app.json`
+- `apps/mobile/babel.config.js`
+- `apps/mobile/expo-env.d.ts`
+- `apps/mobile/src/components/*.tsx`
+- `apps/mobile/src/fixtures/*.ts`
+- `apps/mobile/src/lib/*.ts`
 - `packages/*/package.json`
 - `packages/*/README.md`
 - `packages/*/eslint.config.mjs`
@@ -98,7 +106,8 @@ Decisions made:
 - use `packages/domain` as the shared source of truth for workspace, cluster, and summary contracts
 - use `packages/api-client` as the shared source of truth for auth-aware typed API requests over the MVP resource surface
 - use `packages/ui` as the shared source of truth for theme tokens and cross-platform primitive style recipes
+- use Expo Router plus shared `@work-journal/ui` recipes for the first universal Today, Cluster Detail, and Summaries shell
 
 Next action:
 
-- start `P1-15 Enable web shell through Expo web target`
+- start `P1-16 Scaffold mobile app shell`

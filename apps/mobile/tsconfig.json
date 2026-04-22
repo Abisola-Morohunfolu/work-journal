@@ -1,6 +1,9 @@
 {
   "extends": "../../packages/config/typescript/expo-app.json",
   "include": [
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "expo-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx"
   ]

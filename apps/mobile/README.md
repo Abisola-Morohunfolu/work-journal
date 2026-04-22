@@ -6,3 +6,9 @@ Phase ownership:
 
 - `P1-15` enables the web shell through the Expo web target
 - `P1-16` scaffolds the mobile app shell
+
+Current scope:
+
+- Expo Router app shell for web and mobile
+- placeholder routes for `Today`, `Cluster Detail`, and `Summaries`
+- shared shell styling built from `@work-journal/ui`

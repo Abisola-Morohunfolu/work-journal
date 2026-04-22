@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Work Journal",
+    "slug": "work-journal",
+    "scheme": "work-journal",
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
