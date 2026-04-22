@@ -2,7 +2,7 @@
 
 ## Session Checkpoint
 
-Date: April 21, 2026
+Date: April 22, 2026
 
 Tasks finished:
 
@@ -17,6 +17,7 @@ Tasks finished:
 - `P1-11 Establish shared config package`
 - `P1-12 Create shared domain package`
 - `P1-13 Create shared API client package`
+- `P1-14 Create shared UI package`
 
 Task in progress:
 
@@ -52,6 +53,8 @@ Files created or changed:
 - `packages/domain/src/*.test.ts`
 - `packages/api-client/src/*.ts`
 - `packages/api-client/src/*.test.ts`
+- `packages/ui/src/*.ts`
+- `packages/ui/src/*.test.ts`
 - `packages/config/eslint/base.mjs`
 - `packages/config/prettier/base.cjs`
 - `packages/config/typescript/*.json`
@@ -94,7 +97,8 @@ Decisions made:
 - use `packages/config` as the shared source of truth for TypeScript, ESLint, Prettier, and Vitest defaults
 - use `packages/domain` as the shared source of truth for workspace, cluster, and summary contracts
 - use `packages/api-client` as the shared source of truth for auth-aware typed API requests over the MVP resource surface
+- use `packages/ui` as the shared source of truth for theme tokens and cross-platform primitive style recipes
 
 Next action:
 
-- start `P1-14 Create shared UI package`
+- start `P1-15 Enable web shell through Expo web target`

@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M2 Repo Skeleton Running`
 
-Current recommended starting task: `P1-14`
+Current recommended starting task: `P1-15`
 
 Critical path active task: `none`
 
@@ -164,7 +164,7 @@ Next action: use `packages/api-client` as the shared baseline for auth-aware tra
 
 ## P1-14 Create shared UI package
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`
 
@@ -172,7 +172,7 @@ Deliverable: `packages/ui` with design tokens and a minimal cross-platform primi
 
 Done when: app shells can import shared primitives and theme tokens
 
-Next action: define the minimum token set and primitive components needed for shell screens
+Next action: consume `packages/ui` from the universal client shell for placeholder screen layouts
 
 ## P1-15 Enable web shell through Expo web target
 
