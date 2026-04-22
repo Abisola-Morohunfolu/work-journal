@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M2 Repo Skeleton Running`
 
-Current recommended starting task: `P1-13`
+Current recommended starting task: `P1-14`
 
 Critical path active task: `none`
 
@@ -152,7 +152,7 @@ Next action: use `packages/domain` as the shared baseline for workspace, cluster
 
 ## P1-13 Create shared API client package
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`, `P1-12`
 
@@ -160,7 +160,7 @@ Deliverable: `packages/api-client` with typed request wrappers and auth-aware cl
 
 Done when: web and mobile can consume the same API client
 
-Next action: scaffold the client package and define a base transport contract
+Next action: use `packages/api-client` as the shared baseline for auth-aware transport and typed workspace, cluster, and summary requests
 
 ## P1-14 Create shared UI package
 

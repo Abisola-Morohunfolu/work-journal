@@ -2,12 +2,19 @@
   "name": "@work-journal/api-client",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
-    "build": "node -e \"console.log('TODO: create the shared API client in P1-13.')\"",
+    "build": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --config vitest.config.ts",
     "clean": "node -e \"console.log('Nothing to clean yet for @work-journal/api-client.')\""
+  },
+  "dependencies": {
+    "@work-journal/domain": "workspace:*"
   },
   "devDependencies": {
     "@work-journal/config": "workspace:*"

@@ -52,6 +52,10 @@ importers:
         version: link:../../packages/config
 
   packages/api-client:
+    dependencies:
+      '@work-journal/domain':
+        specifier: workspace:*
+        version: link:../domain
     devDependencies:
       '@work-journal/config':
         specifier: workspace:*
