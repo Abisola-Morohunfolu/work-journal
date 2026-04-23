@@ -20,6 +20,8 @@ Tasks finished:
 - `P1-14 Create shared UI package`
 - `P1-15 Enable web shell through Expo web target`
 - `P1-16 Scaffold mobile app shell`
+- `P1-17 Scaffold API service`
+- `P1-18 Scaffold worker service`
 
 Task in progress:
 
@@ -54,6 +56,10 @@ Files created or changed:
 - `apps/mobile/src/lib/*.ts`
 - `apps/mobile/src/session/*.tsx`
 - `apps/mobile/src/session/*.test.ts`
+- `apps/api/src/*.ts`
+- `apps/api/src/*.test.ts`
+- `apps/worker/src/*.ts`
+- `apps/worker/src/*.test.ts`
 - `packages/*/package.json`
 - `packages/*/README.md`
 - `packages/*/eslint.config.mjs`
@@ -111,7 +117,9 @@ Decisions made:
 - use `packages/ui` as the shared source of truth for theme tokens and cross-platform primitive style recipes
 - use Expo Router plus shared `@work-journal/ui` recipes for the first universal Today, Cluster Detail, and Summaries shell
 - use a placeholder signed-in session boundary in the Expo client until Clerk integration is wired in later Phase 1 work
+- use Fastify with a root health route and `/api/v1` route group as the API scaffold baseline
+- use `pg-boss` in a dry-run-capable worker runtime until local Postgres is available
 
 Next action:
 
-- start `P1-17 Scaffold API service`
+- start `P1-20 Set up Postgres and local data services`

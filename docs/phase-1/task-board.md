@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M2 Repo Skeleton Running`
 
-Current recommended starting task: `P1-17`
+Current recommended starting task: `P1-20`
 
 Critical path active task: `none`
 
@@ -200,7 +200,7 @@ Next action: use the signed-in placeholder shell as the client baseline while `P
 
 ## P1-17 Scaffold API service
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`, `P1-11`, `P1-12`, `P1-03`
 
@@ -208,11 +208,11 @@ Deliverable: `apps/api` with service boot, routing, health endpoint, and shared 
 
 Done when: the API starts locally and exposes a health check endpoint
 
-Next action: create the API app with one versioned route group and health endpoint
+Next action: use the root health route and `/api/v1` group as the baseline for later authenticated endpoints
 
 ## P1-18 Scaffold worker service
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`, `P1-11`, `P1-06`
 
@@ -220,7 +220,7 @@ Deliverable: `apps/worker` with boot process, queue registration, and sample wor
 
 Done when: the worker starts locally and can register a sample job handler
 
-Next action: scaffold the worker process and connect it to `pg-boss`
+Next action: wire the worker from dry-run mode to a real Postgres-backed `pg-boss` connection once `P1-20` lands
 
 ## Milestone M3: Backend and Auth Baseline
 

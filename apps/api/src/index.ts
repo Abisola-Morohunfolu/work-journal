@@ -1,1 +1,7 @@
-export const apiServiceStage = "p1-11";
+import { startApiServer } from "./server";
+
+void startApiServer().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+});
+

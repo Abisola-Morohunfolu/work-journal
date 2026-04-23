@@ -3,14 +3,18 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "node -e \"console.log('TODO: scaffold the pg-boss worker service in P1-18.')\"",
-    "build": "node -e \"console.log('TODO: add a real worker build in P1-18.')\"",
+    "dev": "node --import tsx src/index.ts",
+    "build": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --config vitest.config.ts",
     "clean": "node -e \"console.log('Nothing to clean yet for @work-journal/worker.')\""
   },
   "devDependencies": {
-    "@work-journal/config": "workspace:*"
+    "@work-journal/config": "workspace:*",
+    "tsx": "^4.21.0"
+  },
+  "dependencies": {
+    "pg-boss": "^12.16.0"
   }
 }
