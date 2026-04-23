@@ -1,11 +1,36 @@
 const DEFAULT_API_HOST = "127.0.0.1";
 const DEFAULT_API_PORT = 4000;
+const DEFAULT_DATABASE_SSL_MODE = "disable";
 const DEFAULT_NODE_ENV = "development";
 
+export type DatabaseSslMode = "disable" | "require";
+
 export interface ApiRuntimeConfig {
+  databaseSslMode: DatabaseSslMode;
+  databaseUrl: string;
   host: string;
   nodeEnv: string;
   port: number;
+}
+
+function parseDatabaseSslMode(rawMode: string | undefined): DatabaseSslMode {
+  if (!rawMode) {
+    return DEFAULT_DATABASE_SSL_MODE;
+  }
+
+  if (rawMode === "disable" || rawMode === "require") {
+    return rawMode;
+  }
+
+  throw new Error(`Invalid DATABASE_SSL_MODE value: ${rawMode}`);
+}
+
+function parseDatabaseUrl(rawUrl: string | undefined): string {
+  if (!rawUrl) {
+    throw new Error("DATABASE_URL is required");
+  }
+
+  return rawUrl;
 }
 
 function parsePort(rawPort: string | undefined): number {
@@ -22,13 +47,12 @@ function parsePort(rawPort: string | undefined): number {
   return parsedPort;
 }
 
-export function getApiRuntimeConfig(
-  env: NodeJS.ProcessEnv = process.env
-): ApiRuntimeConfig {
+export function getApiRuntimeConfig(env: NodeJS.ProcessEnv = process.env): ApiRuntimeConfig {
   return {
+    databaseSslMode: parseDatabaseSslMode(env.DATABASE_SSL_MODE),
+    databaseUrl: parseDatabaseUrl(env.DATABASE_URL),
     host: env.API_HOST ?? DEFAULT_API_HOST,
     nodeEnv: env.NODE_ENV ?? DEFAULT_NODE_ENV,
-    port: parsePort(env.API_PORT)
+    port: parsePort(env.API_PORT),
   };
 }
-

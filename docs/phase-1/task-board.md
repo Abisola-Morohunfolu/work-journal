@@ -20,9 +20,9 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 ## Current Checkpoint
 
-Current milestone: `M2 Repo Skeleton Running`
+Current milestone: `M3 Backend and Auth Baseline`
 
-Current recommended starting task: `P1-20`
+Current recommended starting task: `P1-21`
 
 Critical path active task: `none`
 
@@ -226,7 +226,7 @@ Next action: wire the worker from dry-run mode to a real Postgres-backed `pg-bos
 
 ## P1-20 Set up Postgres and local data services
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-05`, `P1-17`
 
@@ -234,7 +234,7 @@ Deliverable: local Postgres setup, connection config, and runbook
 
 Done when: the API can connect to Postgres in local development
 
-Next action: decide whether local Postgres runs through Docker or a managed dev environment, then wire the connection to match the hosted Railway baseline
+Next action: use the Docker-based local Postgres baseline, checked-in env examples, and API startup connection check as the foundation for Drizzle schema and migration work in `P1-21`
 
 ## P1-21 Set up ORM schema and migration pipeline
 

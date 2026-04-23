@@ -12,3 +12,5 @@ Current scope:
 - worker runtime config and process boot
 - `pg-boss` integration with a dry-run mode before Postgres is wired
 - sample job registration for validation and future queue smoke tests
+
+Use the shared local Postgres baseline from [../../docs/phase-1/local-postgres-runbook.md](../../docs/phase-1/local-postgres-runbook.md) when switching the worker out of dry-run mode.

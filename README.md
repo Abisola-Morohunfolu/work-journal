@@ -34,3 +34,5 @@ work-journal/
 The repo now includes the `pnpm` workspace and `turbo` root skeleton for Phase 1.
 
 Before installing dependencies or running the workspace, use `Node 22.x` and Corepack-managed `pnpm`.
+
+Local Postgres for the API and worker is documented in [docs/phase-1/local-postgres-runbook.md](./docs/phase-1/local-postgres-runbook.md).

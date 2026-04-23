@@ -8,6 +8,7 @@ Artifacts:
 - [Task Board](./task-board.md)
 - [Resume Protocol](./resume-protocol.md)
 - [Session Log](./session-log.md)
+- [Local Postgres Runbook](./local-postgres-runbook.md)
 - [Decisions](./decisions/README.md)
 
 Use this folder as the working source of truth while building the platform foundation.

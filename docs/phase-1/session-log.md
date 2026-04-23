@@ -123,3 +123,64 @@ Decisions made:
 Next action:
 
 - start `P1-20 Set up Postgres and local data services`
+
+## Session Checkpoint
+
+Date: April 23, 2026
+
+Tasks finished:
+
+- `P1-20 Set up Postgres and local data services`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `docker-compose.yml`
+- `package.json`
+- `pnpm-lock.yaml`
+- `apps/api/package.json`
+- `apps/api/.env.example`
+- `apps/api/src/config.ts`
+- `apps/api/src/config.test.ts`
+- `apps/api/src/server.ts`
+- `apps/api/src/db/index.ts`
+- `apps/api/src/db/index.test.ts`
+- `apps/api/README.md`
+- `apps/worker/package.json`
+- `apps/worker/.env.example`
+- `apps/worker/README.md`
+- `README.md`
+- `docs/phase-1/README.md`
+- `docs/phase-1/local-postgres-runbook.md`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm install --no-frozen-lockfile --store-dir /Users/mac/Documents/projects/work-journal/.pnpm-store`
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm db:start`
+- `pnpm db:status`
+- `pnpm --dir apps/api dev`
+- `pnpm db:stop`
+
+Decisions made:
+
+- use `docker compose` with `postgres:16-alpine` as the local Phase 1 Postgres baseline
+- keep the API and worker on the same `DATABASE_URL` contract used by Railway
+- require `DATABASE_URL` for API startup and verify a real Postgres connection before the Fastify server listens
+- use `DATABASE_SSL_MODE=disable` locally and `DATABASE_SSL_MODE=require` for hosted Railway environments
+- load app-local `.env` and `.env.local` files directly from the API and worker dev scripts
+
+Next action:
+
+- start `P1-21 Set up ORM schema and migration pipeline`
