@@ -324,3 +324,71 @@ Decisions made:
 Next action:
 
 - start `P1-23 Implement workspace bootstrap`
+
+## Session Checkpoint
+
+Date: April 24, 2026
+
+Tasks finished:
+
+- `P1-23 Implement workspace bootstrap`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/api/src/app.ts`
+- `apps/api/src/app.test.ts`
+- `apps/api/src/server.ts`
+- `apps/api/tsconfig.json`
+- `apps/api/src/routes/auth.ts`
+- `apps/api/src/routes/v1.ts`
+- `apps/api/src/workspace/service.ts`
+- `apps/api/src/workspace/service.test.ts`
+- `apps/mobile/package.json`
+- `apps/mobile/src/session/api-session.ts`
+- `apps/mobile/src/session/placeholder-session.tsx`
+- `apps/mobile/src/session/placeholder-session.test.ts`
+- `apps/mobile/src/session/session-state.ts`
+- `packages/domain/package.json`
+- `packages/domain/src/auth.ts`
+- `packages/domain/src/auth.test.ts`
+- `pnpm-lock.yaml`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm install --no-frozen-lockfile --store-dir /Users/mac/Documents/projects/work-journal/.pnpm-store`
+- `pnpm --dir packages/domain test`
+- `pnpm --dir packages/domain typecheck`
+- `pnpm --dir packages/domain lint`
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm --dir apps/mobile test`
+- `pnpm --dir apps/mobile typecheck`
+- `pnpm --dir apps/mobile lint`
+- `pnpm db:start`
+- `env DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable pnpm db:migrate`
+- `env API_HOST=127.0.0.1 API_PORT=4010 NODE_ENV=development DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable pnpm --dir apps/api dev`
+- `curl -sS -H 'Authorization: Bearer dev-work-journal-token' http://127.0.0.1:4010/api/v1/auth/session`
+- `pnpm db:stop`
+
+Decisions made:
+
+- make `GET /api/v1/auth/session` the first-login bootstrap point that creates or resolves the local user and workspace before dedicated workspace endpoints land
+- keep one workspace per local user in the bootstrap service, matching the Phase 1 MVP ownership model from the initial schema
+- return the resolved workspace object in the shared auth-session contract so the universal client can hydrate the signed-in shell before `P1-24`
+- use an in-memory bootstrap service for API tests and the Drizzle-backed service only in the real server path
+- treat workspace hydration failures in the client as a non-fatal fallback, while the validated local path still resolves against the real API
+
+Next action:
+
+- start `P1-24 Add API baseline endpoints`

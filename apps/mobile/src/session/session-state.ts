@@ -1,3 +1,5 @@
+import type { AuthSession } from "@work-journal/domain/auth";
+
 import {
   getMobileAuthRuntimeConfig,
   type MobileAuthMode,
@@ -30,7 +32,7 @@ export interface PlaceholderSession {
   };
 }
 
-function createSignedOutPlaceholderSession(
+export function createSignedOutPlaceholderSession(
   runtimeConfig: MobileAuthRuntimeConfig,
   mode: MobileAuthMode = runtimeConfig.mode
 ): PlaceholderSession {
@@ -82,6 +84,93 @@ export function createDevelopmentSignedOutSession(
   runtimeConfig: MobileAuthRuntimeConfig
 ): PlaceholderSession {
   return createSignedOutPlaceholderSession(runtimeConfig, "development");
+}
+
+export function createClerkSignedOutSession(
+  runtimeConfig: MobileAuthRuntimeConfig
+): PlaceholderSession {
+  return createSignedOutPlaceholderSession(runtimeConfig, "clerk");
+}
+
+export function createClerkSession(
+  runtimeConfig: MobileAuthRuntimeConfig,
+  user: {
+    email: string;
+    id: string;
+    name: string;
+    role?: string;
+  }
+): PlaceholderSession {
+  return {
+    getAccessToken: () => Promise.resolve(null),
+    mode: "clerk",
+    signInDevelopment: () => Promise.resolve(),
+    signOut: () => Promise.resolve(),
+    status: "signed-in",
+    user: {
+      email: user.email,
+      id: user.id,
+      name: user.name,
+      role: user.role ?? "Authenticated user"
+    },
+    workspace: {
+      ...runtimeConfig.workspace,
+      name: `${user.name}'s Work Journal`,
+      syncStatus: "Clerk session active"
+    }
+  };
+}
+
+export function createLoadingSession(
+  session: PlaceholderSession
+): PlaceholderSession {
+  return {
+    ...session,
+    status: "loading",
+    workspace: {
+      ...session.workspace,
+      syncStatus: "Resolving workspace from API"
+    }
+  };
+}
+
+export function createBootstrapFallbackSession(
+  session: PlaceholderSession,
+  syncStatus = "Workspace bootstrap unavailable"
+): PlaceholderSession {
+  return {
+    ...session,
+    status: "signed-in",
+    workspace: {
+      ...session.workspace,
+      syncStatus
+    }
+  };
+}
+
+export function applyResolvedAuthSession(
+  session: PlaceholderSession,
+  authSession: AuthSession
+): PlaceholderSession {
+  const workspace = authSession.workspace ?? session.workspace;
+
+  return {
+    ...session,
+    status: "signed-in",
+    user: {
+      ...session.user,
+      email: authSession.email ?? session.user.email,
+      id: authSession.localUserId ?? session.user.id,
+      name: authSession.displayName ?? session.user.name
+    },
+    workspace: {
+      ...session.workspace,
+      id: workspace.id,
+      name: workspace.name,
+      timezone: workspace.timezone,
+      syncStatus: "Workspace bootstrapped from API"
+    }
+  };
 }
 
 export function resolveInitialHref(

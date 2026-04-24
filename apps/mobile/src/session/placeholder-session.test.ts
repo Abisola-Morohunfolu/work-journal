@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { getMobileAuthRuntimeConfig } from "./auth-config";
 import {
+  applyResolvedAuthSession,
+  createDevelopmentSession,
   defaultPlaceholderSession,
   resolveInitialHref
 } from "./session-state";
@@ -15,5 +18,29 @@ describe("placeholder session", () => {
     expect(resolveInitialHref("signed-in")).toBe("/(app)");
     expect(resolveInitialHref("signed-out")).toBe("/sign-in");
     expect(resolveInitialHref("loading")).toBe("/sign-in");
+  });
+
+  it("applies the resolved auth session to the shell state", () => {
+    const runtimeConfig = getMobileAuthRuntimeConfig();
+    const session = createDevelopmentSession(runtimeConfig);
+
+    const resolved = applyResolvedAuthSession(session, {
+      status: "authenticated",
+      provider: "development",
+      externalUserId: "user_dev_maya",
+      email: "maya@acme.dev",
+      displayName: "Maya Adeyemi",
+      localUserId: "user_local_maya",
+      workspace: {
+        id: "ws_local_maya",
+        name: "Maya Adeyemi's Work Journal",
+        timezone: "Africa/Lagos"
+      },
+      workspaceId: "ws_local_maya"
+    });
+
+    expect(resolved.user.id).toBe("user_local_maya");
+    expect(resolved.workspace.name).toBe("Maya Adeyemi's Work Journal");
+    expect(resolved.workspace.syncStatus).toBe("Workspace bootstrapped from API");
   });
 });

@@ -1,13 +1,13 @@
 import { z } from "zod";
 
-import { summaryStatusSchema, summaryTypeSchema } from "./enums.js";
+import { summaryStatusSchema, summaryTypeSchema } from "./enums";
 import {
   localDateSchema,
   nonEmptyStringSchema,
   nullableNonEmptyStringSchema,
   requireAtLeastOneKey,
   resourceIdSchema
-} from "./shared.js";
+} from "./shared";
 
 export const summaryListQuerySchema = z.strictObject({
   summaryType: summaryTypeSchema.optional(),

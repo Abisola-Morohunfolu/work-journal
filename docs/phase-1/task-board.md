@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M3 Backend and Auth Baseline`
 
-Current recommended starting task: `P1-23`
+Current recommended starting task: `P1-24`
 
 Critical path active task: `none`
 
@@ -262,7 +262,7 @@ Next action: use the authenticated shell and session endpoint baseline to bootst
 
 ## P1-23 Implement workspace bootstrap
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-21`, `P1-22`
 
@@ -270,7 +270,7 @@ Deliverable: workspace record creation and resolution after sign-in
 
 Done when: a Clerk-authenticated user resolves to one active local workspace in the API and clients
 
-Next action: create a bootstrap path that ensures a workspace exists after first login
+Next action: use the auth-session bootstrap baseline to back the dedicated workspace endpoints in `P1-24`
 
 ## P1-24 Add API baseline endpoints
 

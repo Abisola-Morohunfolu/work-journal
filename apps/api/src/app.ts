@@ -4,11 +4,16 @@ import { getApiAuthRuntimeConfig } from "./auth/config";
 import { createApiAuthService } from "./auth/service";
 import { getHealthSnapshot } from "./routes/health";
 import { v1Routes } from "./routes/v1";
+import {
+  createInMemoryWorkspaceBootstrapService,
+  type WorkspaceBootstrapService
+} from "./workspace/service";
 
 export interface BuildApiAppOptions {
   env?: NodeJS.ProcessEnv;
   logger?: boolean;
   now?: () => Date;
+  workspaceBootstrapService?: WorkspaceBootstrapService;
 }
 
 export async function buildApiApp(options: BuildApiAppOptions = {}) {
@@ -16,6 +21,9 @@ export async function buildApiApp(options: BuildApiAppOptions = {}) {
   const authService = createApiAuthService(
     getApiAuthRuntimeConfig(options.env ?? process.env)
   );
+  const workspaceBootstrapService =
+    options.workspaceBootstrapService ??
+    createInMemoryWorkspaceBootstrapService();
   const app = Fastify({
     logger: options.logger ?? false
   });
@@ -28,11 +36,10 @@ export async function buildApiApp(options: BuildApiAppOptions = {}) {
 
   app.register(v1Routes, {
     authService,
+    workspaceBootstrapService,
     prefix: "/api/v1",
     now
   });
-
-  await app.ready();
 
   return app;
 }

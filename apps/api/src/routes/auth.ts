@@ -1,13 +1,15 @@
 import {
   authSessionResponseSchema,
   type AuthSessionResponse,
-} from "@work-journal/domain";
+} from "@work-journal/domain/auth";
 import type { FastifyPluginCallback } from "fastify";
 
 import type { ApiAuthService } from "../auth/service";
+import type { WorkspaceBootstrapService } from "../workspace/service";
 
 export interface AuthRoutesOptions {
   authService: ApiAuthService;
+  workspaceBootstrapService: WorkspaceBootstrapService;
 }
 
 export const authRoutes: FastifyPluginCallback<AuthRoutesOptions> = (
@@ -24,6 +26,9 @@ export const authRoutes: FastifyPluginCallback<AuthRoutesOptions> = (
       });
     }
 
+    const resolvedSession =
+      await options.workspaceBootstrapService.ensureWorkspaceForSession(session);
+
     const response: AuthSessionResponse = {
       session: {
         status: "authenticated",
@@ -31,8 +36,9 @@ export const authRoutes: FastifyPluginCallback<AuthRoutesOptions> = (
         externalUserId: session.externalUserId,
         email: session.email,
         displayName: session.displayName,
-        localUserId: null,
-        workspaceId: null,
+        localUserId: resolvedSession.localUserId,
+        workspace: resolvedSession.workspace,
+        workspaceId: resolvedSession.workspace.id,
       },
     };
 

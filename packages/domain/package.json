@@ -5,7 +5,10 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./auth": "./src/auth.ts",
     "./cluster": "./src/cluster.ts",
+    "./enums": "./src/enums.ts",
+    "./shared": "./src/shared.ts",
     "./summary": "./src/summary.ts",
     "./workspace": "./src/workspace.ts"
   },

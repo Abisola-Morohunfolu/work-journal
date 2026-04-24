@@ -5,7 +5,7 @@ import {
   requireAtLeastOneKey,
   resourceIdSchema,
   timezoneSchema
-} from "./shared.js";
+} from "./shared";
 
 export const workspaceSchema = z.object({
   id: resourceIdSchema,

@@ -22,6 +22,7 @@
   "dependencies": {
     "@clerk/expo": "^3.2.2",
     "@expo/metro-runtime": "^55.0.10",
+    "@work-journal/domain": "workspace:*",
     "@work-journal/ui": "workspace:*",
     "expo": "^55.0.17",
     "expo-constants": "~55.0.15",

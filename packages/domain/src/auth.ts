@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { nullableNonEmptyStringSchema, resourceIdSchema } from "./shared.js";
+import { nullableNonEmptyStringSchema, resourceIdSchema } from "./shared";
+import { workspaceSchema } from "./workspace";
 
 export const authProviderSchema = z.enum(["clerk", "development"]);
 
@@ -11,6 +12,7 @@ export const authSessionSchema = z.object({
   email: z.email().nullable(),
   displayName: nullableNonEmptyStringSchema,
   localUserId: resourceIdSchema.nullable(),
+  workspace: workspaceSchema.nullable(),
   workspaceId: resourceIdSchema.nullable(),
 });
 

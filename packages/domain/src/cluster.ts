@@ -7,7 +7,7 @@ import {
   clusterStatusSchema,
   sourceObjectTypeSchema,
   sourceProviderSchema
-} from "./enums.js";
+} from "./enums";
 import {
   isoDateTimeSchema,
   localDateSchema,
@@ -18,7 +18,7 @@ import {
   requireAtLeastOneKey,
   resourceIdSchema,
   stringListSchema
-} from "./shared.js";
+} from "./shared";
 
 export const clusterListQuerySchema = z.strictObject({
   date: localDateSchema.optional(),
