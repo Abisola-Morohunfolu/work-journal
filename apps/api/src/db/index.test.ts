@@ -11,8 +11,8 @@ describe("getDatabasePoolConfig", () => {
   it("uses plain TCP settings for local development", () => {
     expect(
       getDatabasePoolConfig({
-        connectionString: "postgres://postgres:postgres@127.0.0.1:5432/work_journal",
-        sslMode: "disable",
+        databaseSslMode: "disable",
+        databaseUrl: "postgres://postgres:postgres@127.0.0.1:5432/work_journal",
       }),
     ).toEqual({
       connectionString: "postgres://postgres:postgres@127.0.0.1:5432/work_journal",
@@ -23,8 +23,8 @@ describe("getDatabasePoolConfig", () => {
   it("enables SSL for hosted Postgres environments", () => {
     expect(
       getDatabasePoolConfig({
-        connectionString: "postgres://user:pass@db.internal:5432/work_journal",
-        sslMode: "require",
+        databaseSslMode: "require",
+        databaseUrl: "postgres://user:pass@db.internal:5432/work_journal",
       }),
     ).toEqual({
       connectionString: "postgres://user:pass@db.internal:5432/work_journal",
@@ -48,8 +48,8 @@ describe("createDatabasePool", () => {
 
     const createdPool = createDatabasePool(
       {
-        connectionString: "postgres://postgres:postgres@127.0.0.1:5432/work_journal",
-        sslMode: "disable",
+        databaseSslMode: "disable",
+        databaseUrl: "postgres://postgres:postgres@127.0.0.1:5432/work_journal",
       },
       (config) => createPoolMock(config),
     );

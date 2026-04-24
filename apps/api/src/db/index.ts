@@ -1,11 +1,6 @@
 import { Pool, type PoolConfig } from "pg";
 
-import type { DatabaseSslMode } from "../config";
-
-export interface DatabaseConnectionConfig {
-  connectionString: string;
-  sslMode: DatabaseSslMode;
-}
+import type { DatabaseEnvironmentConfig } from "./config";
 
 export interface DatabaseClient {
   query: (sql: string) => Promise<unknown>;
@@ -17,12 +12,13 @@ export interface DatabasePool {
   end: () => Promise<void>;
 }
 
+export type DatabaseConnectionConfig = DatabaseEnvironmentConfig;
 export type CreatePool = (config: PoolConfig) => DatabasePool;
 
 export function getDatabasePoolConfig(config: DatabaseConnectionConfig): PoolConfig {
   return {
-    connectionString: config.connectionString,
-    ssl: config.sslMode === "require" ? { rejectUnauthorized: false } : false,
+    connectionString: config.databaseUrl,
+    ssl: config.databaseSslMode === "require" ? { rejectUnauthorized: false } : false,
   };
 }
 

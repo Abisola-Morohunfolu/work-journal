@@ -93,6 +93,72 @@ This means:
 
 That is intentional. `P1-20` is complete only when local API startup depends on a real database connection instead of a placeholder runtime.
 
+## Drizzle migration workflow
+
+`P1-21` adds the first Drizzle schema and migration baseline in `apps/api`.
+
+The checked-in workflow is:
+
+- generate a migration:
+
+  ```bash
+  pnpm db:generate -- --name <migration_name>
+  ```
+
+- apply committed migrations:
+
+  ```bash
+  pnpm db:migrate
+  ```
+
+- verify migration state:
+
+  ```bash
+  pnpm db:check
+  ```
+
+- optional disposable local sync only:
+
+  ```bash
+  pnpm db:push
+  ```
+
+Phase 1 schema baseline:
+
+- `users`
+- `user_identities`
+- `workspaces`
+
+The API package owns:
+
+- `apps/api/drizzle.config.ts`
+- `apps/api/src/db/schema/**/*.ts`
+- `apps/api/drizzle/*.sql`
+
+## Local rollback and reset
+
+For local development, rollback is handled as a database reset plus reapply:
+
+1. remove the local volume:
+
+   ```bash
+   pnpm db:reset
+   ```
+
+2. start Postgres again:
+
+   ```bash
+   pnpm db:start
+   ```
+
+3. reapply committed migrations:
+
+   ```bash
+   pnpm db:migrate
+   ```
+
+This is the expected local reset path until the project needs more advanced migration reversal tooling.
+
 ## SSL mode contract
 
 Use `DATABASE_SSL_MODE=disable` locally.
@@ -126,10 +192,10 @@ If the API exits immediately:
 If Docker needs a clean database reset:
 
 ```bash
-docker compose down -v
+pnpm db:reset
 pnpm db:start
 ```
 
 ## Next task
 
-`P1-21 Set up ORM schema and migration pipeline` should build on this baseline by adding Drizzle config, schema files, and migration scripts on top of the working Postgres connection.
+`P1-22 Implement auth baseline` should build on the Drizzle user, identity, and workspace tables plus the committed migration workflow from `P1-21`.

@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M3 Backend and Auth Baseline`
 
-Current recommended starting task: `P1-21`
+Current recommended starting task: `P1-22`
 
 Critical path active task: `none`
 
@@ -238,7 +238,7 @@ Next action: use the Docker-based local Postgres baseline, checked-in env exampl
 
 ## P1-21 Set up ORM schema and migration pipeline
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-20`
 
@@ -246,7 +246,7 @@ Deliverable: Drizzle schema, config, and first migration workflow bootstrap
 
 Done when: developers can create, run, and rollback migrations with documented commands
 
-Next action: add `drizzle.config.ts`, define the first schema files, generate the initial SQL migration, and validate it end to end
+Next action: use the committed Drizzle config, initial migration, and local reset flow as the schema baseline for auth and workspace bootstrap in `P1-22` and `P1-23`
 
 ## P1-22 Implement auth baseline
 

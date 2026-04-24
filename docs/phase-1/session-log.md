@@ -184,3 +184,70 @@ Decisions made:
 Next action:
 
 - start `P1-21 Set up ORM schema and migration pipeline`
+
+## Session Checkpoint
+
+Date: April 23, 2026
+
+Tasks finished:
+
+- `P1-21 Set up ORM schema and migration pipeline`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `README.md`
+- `package.json`
+- `pnpm-lock.yaml`
+- `apps/api/README.md`
+- `apps/api/package.json`
+- `apps/api/tsconfig.json`
+- `apps/api/drizzle.config.ts`
+- `apps/api/drizzle/0000_init.sql`
+- `apps/api/drizzle/meta/0000_snapshot.json`
+- `apps/api/drizzle/meta/_journal.json`
+- `apps/api/src/config.ts`
+- `apps/api/src/server.ts`
+- `apps/api/src/db/config.ts`
+- `apps/api/src/db/config.test.ts`
+- `apps/api/src/db/index.ts`
+- `apps/api/src/db/index.test.ts`
+- `apps/api/src/db/schema/shared.ts`
+- `apps/api/src/db/schema/users.ts`
+- `apps/api/src/db/schema/workspaces.ts`
+- `apps/api/src/db/schema/index.ts`
+- `docs/phase-1/local-postgres-runbook.md`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm install --no-frozen-lockfile --store-dir /Users/mac/Documents/projects/work-journal/.pnpm-store`
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm db:start`
+- `pnpm db:generate -- --name <migration_name>`
+- `pnpm db:migrate`
+- `pnpm db:check`
+- `pnpm db:reset`
+- `pnpm db:stop`
+
+Decisions made:
+
+- keep the first schema small and aligned to the next auth and workspace tasks
+- store local product users separately from external auth identities through `user_identities`
+- keep one personal workspace per local user in the MVP baseline through a unique `owner_user_id`
+- use committed SQL migrations in `apps/api/drizzle` as the team migration source of truth
+- use database reset plus reapply as the documented local rollback path for Phase 1
+
+Next action:
+
+- start `P1-22 Implement auth baseline`

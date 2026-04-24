@@ -7,8 +7,8 @@ export async function startApiServer(
 ): Promise<ReturnType<typeof buildApiApp>> {
   const config = getApiRuntimeConfig(env);
   const database = createDatabasePool({
-    connectionString: config.databaseUrl,
-    sslMode: config.databaseSslMode,
+    databaseSslMode: config.databaseSslMode,
+    databaseUrl: config.databaseUrl,
   });
   const app = buildApiApp({
     logger: config.nodeEnv !== "test",

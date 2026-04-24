@@ -1,6 +1,4 @@
 {
   "extends": "../../packages/config/typescript/node-service.json",
-  "include": [
-    "src/**/*.ts"
-  ]
+  "include": ["src/**/*.ts", "drizzle.config.ts"]
 }

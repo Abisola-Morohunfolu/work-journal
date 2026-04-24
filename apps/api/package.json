@@ -4,6 +4,10 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "node --env-file-if-exists=.env.local --env-file-if-exists=.env --import tsx src/index.ts",
+    "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+    "db:migrate": "drizzle-kit migrate --config=drizzle.config.ts",
+    "db:check": "drizzle-kit check --config=drizzle.config.ts",
+    "db:push": "drizzle-kit push --config=drizzle.config.ts",
     "build": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -13,9 +17,12 @@
   "devDependencies": {
     "@work-journal/config": "workspace:*",
     "@types/pg": "^8.15.6",
+    "dotenv": "^17.2.3",
+    "drizzle-kit": "^0.31.6",
     "tsx": "^4.21.0"
   },
   "dependencies": {
+    "drizzle-orm": "^0.44.7",
     "fastify": "^5.8.5",
     "pg": "^8.16.3"
   }
