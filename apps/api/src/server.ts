@@ -4,13 +4,14 @@ import { createDatabasePool, verifyDatabaseConnection } from "./db";
 
 export async function startApiServer(
   env: NodeJS.ProcessEnv = process.env,
-): Promise<ReturnType<typeof buildApiApp>> {
+): Promise<Awaited<ReturnType<typeof buildApiApp>>> {
   const config = getApiRuntimeConfig(env);
   const database = createDatabasePool({
     databaseSslMode: config.databaseSslMode,
     databaseUrl: config.databaseUrl,
   });
-  const app = buildApiApp({
+  const app = await buildApiApp({
+    env,
     logger: config.nodeEnv !== "test",
   });
 

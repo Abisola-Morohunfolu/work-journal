@@ -1,61 +1,140 @@
-import { createContext, useContext, type PropsWithChildren } from "react";
+import {
+  ClerkProvider,
+  useAuth as useClerkAuth,
+  useUser
+} from "@clerk/expo";
+import { tokenCache } from "@clerk/expo/token-cache";
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+  type PropsWithChildren
+} from "react";
 
-export type PlaceholderSessionStatus = "signed-in" | "signed-out";
+import { getMobileAuthRuntimeConfig } from "./auth-config";
+import {
+  createDevelopmentSession,
+  createDevelopmentSignedOutSession,
+  defaultPlaceholderSession,
+  type PlaceholderSession
+} from "./session-state";
 
-export interface PlaceholderSession {
-  status: PlaceholderSessionStatus;
-  user: {
-    email: string;
-    id: string;
-    name: string;
-    role: string;
-  };
-  workspace: {
-    description: string;
-    id: string;
-    name: string;
-    syncStatus: string;
-    timezone: string;
-  };
-}
+const PlaceholderSessionContext = createContext<PlaceholderSession>(
+  defaultPlaceholderSession
+);
 
-export const defaultPlaceholderSession: PlaceholderSession = {
-  status: "signed-in",
-  user: {
-    email: "maya@acme.dev",
-    id: "user_maya_demo",
-    name: "Maya Adeyemi",
-    role: "Senior engineer"
-  },
-  workspace: {
-    description: "A personal work memory built from grouped Jira, git, and manual evidence.",
-    id: "ws_personal_demo",
-    name: "Acme Product Engineering",
-    syncStatus: "Sync healthy",
-    timezone: "Africa/Lagos"
-  }
-};
+function DevelopmentSessionProvider({ children }: PropsWithChildren) {
+  const runtimeConfig = getMobileAuthRuntimeConfig();
+  const [session, setSession] = useState<PlaceholderSession>(
+    createDevelopmentSignedOutSession(runtimeConfig)
+  );
 
-const PlaceholderSessionContext = createContext<PlaceholderSession>(defaultPlaceholderSession);
+  const value = useMemo<PlaceholderSession>(
+    () => ({
+      ...session,
+      getAccessToken: () =>
+        Promise.resolve(
+          session.status === "signed-in"
+            ? runtimeConfig.developmentBearerToken
+            : null
+        ),
+      mode: "development",
+      signInDevelopment: (details) => {
+        setSession(createDevelopmentSession(runtimeConfig, details));
+        return Promise.resolve();
+      },
+      signOut: () => {
+        setSession(createDevelopmentSignedOutSession(runtimeConfig));
+        return Promise.resolve();
+      }
+    }),
+    [runtimeConfig.developmentBearerToken, runtimeConfig.workspace, session]
+  );
 
-export function PlaceholderSessionProvider({
-  children,
-  session = defaultPlaceholderSession
-}: PropsWithChildren<{
-  session?: PlaceholderSession;
-}>) {
   return (
-    <PlaceholderSessionContext.Provider value={session}>
+    <PlaceholderSessionContext.Provider value={value}>
       {children}
     </PlaceholderSessionContext.Provider>
   );
+}
+
+function ClerkSessionBridge({ children }: PropsWithChildren) {
+  const runtimeConfig = getMobileAuthRuntimeConfig();
+  const { getToken, isLoaded, isSignedIn, signOut } = useClerkAuth();
+  const { user } = useUser();
+
+  const value = useMemo<PlaceholderSession>(() => {
+    const name =
+      user?.fullName ??
+      user?.username ??
+      user?.firstName ??
+      runtimeConfig.developmentUser.name;
+
+    return {
+      getAccessToken: async () => {
+        if (!isSignedIn) {
+          return null;
+        }
+
+        return (await getToken()) ?? null;
+      },
+      mode: "clerk",
+      signInDevelopment: () => Promise.resolve(),
+      signOut: () => signOut(),
+      status: !isLoaded ? "loading" : isSignedIn ? "signed-in" : "signed-out",
+      user: {
+        email:
+          user?.primaryEmailAddress?.emailAddress ??
+          runtimeConfig.developmentUser.email,
+        id: user?.id ?? runtimeConfig.developmentUser.id,
+        name,
+        role: "Authenticated user"
+      },
+      workspace: {
+        ...runtimeConfig.workspace,
+        name: isSignedIn
+          ? `${name}'s Work Journal`
+          : runtimeConfig.workspace.name
+      }
+    };
+  }, [getToken, isLoaded, isSignedIn, runtimeConfig, signOut, user]);
+
+  return (
+    <PlaceholderSessionContext.Provider value={value}>
+      {children}
+    </PlaceholderSessionContext.Provider>
+  );
+}
+
+export function PlaceholderSessionProvider({
+  children
+}: PropsWithChildren) {
+  const runtimeConfig = getMobileAuthRuntimeConfig();
+
+  if (runtimeConfig.mode === "clerk" && runtimeConfig.clerkPublishableKey) {
+    const clerkProviderProps =
+      tokenCache === undefined
+        ? {
+            publishableKey: runtimeConfig.clerkPublishableKey
+          }
+        : {
+            publishableKey: runtimeConfig.clerkPublishableKey,
+            tokenCache
+          };
+
+    return (
+      <ClerkProvider {...clerkProviderProps}>
+        <ClerkSessionBridge>{children}</ClerkSessionBridge>
+      </ClerkProvider>
+    );
+  }
+
+  return <DevelopmentSessionProvider>{children}</DevelopmentSessionProvider>;
 }
 
 export function usePlaceholderSession(): PlaceholderSession {
   return useContext(PlaceholderSessionContext);
 }
 
-export function resolveInitialHref(status: PlaceholderSessionStatus): "/(app)" | "/sign-in" {
-  return status === "signed-in" ? "/(app)" : "/sign-in";
-}
-
+export { defaultPlaceholderSession, resolveInitialHref } from "./session-state";

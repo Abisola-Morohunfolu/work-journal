@@ -8,6 +8,9 @@ import {
 export default function IndexRoute() {
   const session = usePlaceholderSession();
 
+  if (session.status === "loading") {
+    return null;
+  }
+
   return <Redirect href={resolveInitialHref(session.status)} />;
 }
-

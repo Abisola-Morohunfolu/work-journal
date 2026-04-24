@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M3 Backend and Auth Baseline`
 
-Current recommended starting task: `P1-22`
+Current recommended starting task: `P1-23`
 
 Critical path active task: `none`
 
@@ -250,7 +250,7 @@ Next action: use the committed Drizzle config, initial migration, and local rese
 
 ## P1-22 Implement auth baseline
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-04`, `P1-15`, `P1-16`, `P1-17`
 
@@ -258,7 +258,7 @@ Deliverable: Clerk-backed sign-in flow plus authenticated universal client shell
 
 Done when: an authenticated user can access the protected shell on both clients
 
-Next action: implement Clerk in the universal Expo client and Fastify API, then wire protected routes
+Next action: use the authenticated shell and session endpoint baseline to bootstrap a real local workspace in `P1-23`
 
 ## P1-23 Implement workspace bootstrap
 

@@ -251,3 +251,76 @@ Decisions made:
 Next action:
 
 - start `P1-22 Implement auth baseline`
+
+## Session Checkpoint
+
+Date: April 24, 2026
+
+Tasks finished:
+
+- `P1-22 Implement auth baseline`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/api/.env.example`
+- `apps/api/package.json`
+- `apps/api/src/app.ts`
+- `apps/api/src/app.test.ts`
+- `apps/api/src/server.ts`
+- `apps/api/src/auth/config.ts`
+- `apps/api/src/auth/config.test.ts`
+- `apps/api/src/auth/service.ts`
+- `apps/api/src/routes/auth.ts`
+- `apps/api/src/routes/v1.ts`
+- `apps/mobile/.env.example`
+- `apps/mobile/package.json`
+- `apps/mobile/app/index.tsx`
+- `apps/mobile/app/sign-in.tsx`
+- `apps/mobile/app/(app)/_layout.tsx`
+- `apps/mobile/src/session/auth-config.ts`
+- `apps/mobile/src/session/session-state.ts`
+- `apps/mobile/src/session/placeholder-session.tsx`
+- `apps/mobile/src/session/placeholder-session.test.ts`
+- `packages/domain/src/index.ts`
+- `packages/domain/src/auth.ts`
+- `packages/domain/src/auth.test.ts`
+- `packages/domain/src/cluster.ts`
+- `packages/domain/src/summary.ts`
+- `packages/domain/src/workspace.ts`
+- `pnpm-lock.yaml`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm install --no-frozen-lockfile --store-dir /Users/mac/Documents/projects/work-journal/.pnpm-store`
+- `pnpm --dir packages/domain test`
+- `pnpm --dir packages/domain typecheck`
+- `pnpm --dir packages/domain lint`
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm --dir apps/mobile test`
+- `pnpm --dir apps/mobile typecheck`
+- `pnpm --dir apps/mobile lint`
+- `pnpm --dir apps/mobile build`
+
+Decisions made:
+
+- support a development auth fallback when Clerk keys are absent so the authenticated shell can be exercised locally without hosted auth setup
+- expose `GET /api/v1/auth/session` as the baseline authenticated session contract between the Fastify API and universal client
+- keep Expo session defaults in a pure module so tests do not need to import Clerk or React Native runtime code
+- use the legacy Clerk `useSignIn` hook for the custom email-and-password flow because the installed Expo package defaults to the newer signal-based API
+- hold the client shell at a null render while auth state is still loading to avoid flashing the wrong route
+
+Next action:
+
+- start `P1-23 Implement workspace bootstrap`

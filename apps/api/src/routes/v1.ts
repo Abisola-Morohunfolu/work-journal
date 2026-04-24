@@ -1,15 +1,17 @@
-import type { FastifyPluginCallback } from "fastify";
+import type { FastifyPluginAsync } from "fastify";
 
+import type { ApiAuthService } from "../auth/service";
+import { authRoutes } from "./auth";
 import { getHealthSnapshot } from "./health";
 
 export interface V1RoutesOptions {
+  authService: ApiAuthService;
   now?: () => Date;
 }
 
-export const v1Routes: FastifyPluginCallback<V1RoutesOptions> = (
+export const v1Routes: FastifyPluginAsync<V1RoutesOptions> = async (
   app,
-  options,
-  done
+  options
 ) => {
   const now = options.now ?? (() => new Date());
 
@@ -17,5 +19,8 @@ export const v1Routes: FastifyPluginCallback<V1RoutesOptions> = (
     return getHealthSnapshot(now);
   });
 
-  done();
+  await app.register(authRoutes, {
+    authService: options.authService,
+    prefix: "/auth"
+  });
 };
