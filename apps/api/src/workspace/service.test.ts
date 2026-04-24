@@ -23,7 +23,7 @@ describe("createInMemoryWorkspaceBootstrapService", () => {
     expect(resolved.workspace.timezone).toBe("Africa/Lagos");
   });
 
-  it("reuses the same local workspace for repeat sign-ins", async () => {
+  it("reuses and updates the same local workspace for repeat requests", async () => {
     const service = createInMemoryWorkspaceBootstrapService();
 
     const first = await service.ensureWorkspaceForSession({
@@ -40,6 +40,32 @@ describe("createInMemoryWorkspaceBootstrapService", () => {
       provider: "development"
     });
 
+    const fetched = await service.getWorkspaceForSession({
+      displayName: "Maya A.",
+      email: "maya@acme.dev",
+      externalUserId: "user_ext_maya",
+      provider: "development"
+    });
+
+    const updated = await service.updateWorkspaceForSession(
+      {
+        displayName: "Maya A.",
+        email: "maya@acme.dev",
+        externalUserId: "user_ext_maya",
+        provider: "development"
+      },
+      {
+        name: "Acme Platform Core",
+        timezone: "UTC"
+      }
+    );
+
     expect(second).toEqual(first);
+    expect(fetched).toEqual(first.workspace);
+    expect(updated).toEqual({
+      id: first.workspace.id,
+      name: "Acme Platform Core",
+      timezone: "UTC"
+    });
   });
 });

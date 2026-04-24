@@ -20,9 +20,9 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 ## Current Checkpoint
 
-Current milestone: `M3 Backend and Auth Baseline`
+Current milestone: `M4 Queue and Worker Baseline`
 
-Current recommended starting task: `P1-24`
+Current recommended starting task: `P1-30`
 
 Critical path active task: `none`
 
@@ -274,7 +274,7 @@ Next action: use the auth-session bootstrap baseline to back the dedicated works
 
 ## P1-24 Add API baseline endpoints
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-17`, `P1-23`, `P1-12`
 
@@ -282,7 +282,7 @@ Deliverable: `GET /workspace`, `PATCH /workspace`, and health endpoints
 
 Done when: clients can fetch workspace context from the real API
 
-Next action: implement the minimal authenticated workspace endpoints
+Next action: use the committed workspace endpoints as the client integration target in `P1-40`
 
 ## Milestone M4: Queue and Worker Baseline
 
@@ -410,13 +410,13 @@ Next action: add shared logging conventions and service health endpoints
 
 ## Phase 1 Completion Checklist
 
-- [ ] M1 decisions are locked
-- [ ] M2 repo skeleton is running
-- [ ] M3 backend and auth baseline is complete
+- [x] M1 decisions are locked
+- [x] M2 repo skeleton is running
+- [x] M3 backend and auth baseline is complete
 - [ ] M4 queue and worker baseline is complete
 - [ ] M5 delivery baseline is complete
-- [ ] web shell works for an authenticated user through the universal client
-- [ ] mobile shell works for an authenticated user through the universal client
-- [ ] API connects to Postgres
+- [x] web shell works for an authenticated user through the universal client
+- [x] mobile shell works for an authenticated user through the universal client
+- [x] API connects to Postgres
 - [ ] worker can process sample jobs
 - [ ] CI validates the repo

@@ -4,17 +4,43 @@ import { buildApiApp } from "./app";
 import type { WorkspaceBootstrapService } from "./workspace/service";
 
 const fixedNow = () => new Date("2026-04-23T08:30:00.000Z");
-const workspaceBootstrapService: WorkspaceBootstrapService = {
-  ensureWorkspaceForSession: () =>
-    Promise.resolve({
-      localUserId: "user_local_maya",
-      workspace: {
-        id: "ws_local_maya",
-        name: "Maya Adeyemi's Work Journal",
-        timezone: "Africa/Lagos"
-      }
-    })
-};
+
+function createWorkspaceBootstrapService(): WorkspaceBootstrapService {
+  let workspace = {
+    id: "ws_local_maya",
+    name: "Maya Adeyemi's Work Journal",
+    timezone: "Africa/Lagos"
+  };
+
+  return {
+    ensureWorkspaceForSession: () =>
+      Promise.resolve({
+        localUserId: "user_local_maya",
+        workspace
+      }),
+    getWorkspaceForSession: () => Promise.resolve(workspace),
+    updateWorkspaceForSession: (_session, input) => {
+      workspace = {
+        id: workspace.id,
+        name: input.name ?? workspace.name,
+        timezone: input.timezone ?? workspace.timezone
+      };
+
+      return Promise.resolve(workspace);
+    }
+  };
+}
+
+async function createApp() {
+  const app = await buildApiApp({
+    now: fixedNow,
+    workspaceBootstrapService: createWorkspaceBootstrapService()
+  });
+
+  appsUnderTest.push(app);
+
+  return app;
+}
 
 const appsUnderTest: Awaited<ReturnType<typeof buildApiApp>>[] = [];
 
@@ -28,11 +54,7 @@ afterEach(async () => {
 
 describe("buildApiApp", () => {
   it("serves the root health endpoint", async () => {
-    const app = await buildApiApp({
-      now: fixedNow,
-      workspaceBootstrapService
-    });
-    appsUnderTest.push(app);
+    const app = await createApp();
 
     const response = await app.inject({
       method: "GET",
@@ -48,11 +70,7 @@ describe("buildApiApp", () => {
   });
 
   it("serves the versioned health endpoint", async () => {
-    const app = await buildApiApp({
-      now: fixedNow,
-      workspaceBootstrapService
-    });
-    appsUnderTest.push(app);
+    const app = await createApp();
 
     const response = await app.inject({
       method: "GET",
@@ -68,11 +86,7 @@ describe("buildApiApp", () => {
   });
 
   it("protects the auth session route without a bearer token", async () => {
-    const app = await buildApiApp({
-      now: fixedNow,
-      workspaceBootstrapService
-    });
-    appsUnderTest.push(app);
+    const app = await createApp();
 
     const response = await app.inject({
       method: "GET",
@@ -86,11 +100,7 @@ describe("buildApiApp", () => {
   });
 
   it("returns the authenticated session for the development auth token", async () => {
-    const app = await buildApiApp({
-      now: fixedNow,
-      workspaceBootstrapService
-    });
-    appsUnderTest.push(app);
+    const app = await createApp();
 
     const response = await app.inject({
       method: "GET",
@@ -115,6 +125,52 @@ describe("buildApiApp", () => {
           timezone: "Africa/Lagos"
         },
         workspaceId: "ws_local_maya"
+      }
+    });
+  });
+
+  it("returns the authenticated workspace for the development auth token", async () => {
+    const app = await createApp();
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/v1/workspace",
+      headers: {
+        authorization: "Bearer dev-work-journal-token"
+      }
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      workspace: {
+        id: "ws_local_maya",
+        name: "Maya Adeyemi's Work Journal",
+        timezone: "Africa/Lagos"
+      }
+    });
+  });
+
+  it("updates the authenticated workspace", async () => {
+    const app = await createApp();
+
+    const response = await app.inject({
+      method: "PATCH",
+      url: "/api/v1/workspace",
+      headers: {
+        authorization: "Bearer dev-work-journal-token"
+      },
+      payload: {
+        name: "Acme Platform Core",
+        timezone: "UTC"
+      }
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      workspace: {
+        id: "ws_local_maya",
+        name: "Acme Platform Core",
+        timezone: "UTC"
       }
     });
   });

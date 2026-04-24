@@ -392,3 +392,52 @@ Decisions made:
 Next action:
 
 - start `P1-24 Add API baseline endpoints`
+
+## Session Checkpoint
+
+Date: April 25, 2026
+
+Tasks finished:
+
+- `P1-24 Add API baseline endpoints`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/api/src/app.test.ts`
+- `apps/api/src/routes/v1.ts`
+- `apps/api/src/routes/workspace.ts`
+- `apps/api/src/workspace/service.ts`
+- `apps/api/src/workspace/service.test.ts`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm db:start`
+- `env DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable pnpm db:migrate`
+- `env API_HOST=127.0.0.1 API_PORT=4010 NODE_ENV=development DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable pnpm --dir apps/api dev`
+- `curl -sS -H 'Authorization: Bearer dev-work-journal-token' http://127.0.0.1:4010/api/v1/workspace`
+- `curl -sS -X PATCH -H 'Authorization: Bearer dev-work-journal-token' -H 'Content-Type: application/json' --data '{"name":"Acme Platform Core","timezone":"UTC"}' http://127.0.0.1:4010/api/v1/workspace`
+- `pnpm db:stop`
+
+Decisions made:
+
+- keep `GET /api/v1/workspace` and `PATCH /api/v1/workspace` on top of the same workspace service that handles first-login bootstrap so the auth and workspace paths cannot drift
+- treat authenticated workspace fetch and update as pure API work in this task, leaving client wiring to the later delivery milestone
+- keep the workspace service stateful in API tests so the route suite can assert persisted updates instead of only mocked snapshots
+- mark `M3 Backend and Auth Baseline` complete once the dedicated workspace endpoints are live on top of real Postgres and the authenticated universal client shell
+
+Next action:
+
+- start `P1-30 Implement queue client and job registration`

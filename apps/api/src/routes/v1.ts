@@ -3,6 +3,7 @@ import type { FastifyPluginAsync } from "fastify";
 import type { ApiAuthService } from "../auth/service";
 import { authRoutes } from "./auth";
 import { getHealthSnapshot } from "./health";
+import { workspaceRoutes } from "./workspace";
 import type { WorkspaceBootstrapService } from "../workspace/service";
 
 export interface V1RoutesOptions {
@@ -25,5 +26,11 @@ export const v1Routes: FastifyPluginAsync<V1RoutesOptions> = async (
     authService: options.authService,
     workspaceBootstrapService: options.workspaceBootstrapService,
     prefix: "/auth"
+  });
+
+  await app.register(workspaceRoutes, {
+    authService: options.authService,
+    workspaceBootstrapService: options.workspaceBootstrapService,
+    prefix: "/workspace"
   });
 };
