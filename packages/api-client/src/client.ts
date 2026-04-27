@@ -1,3 +1,4 @@
+import { createAuthClient } from "./auth";
 import { createClustersClient } from "./clusters";
 import { createSummariesClient } from "./summaries";
 import { createApiTransport } from "./transport";
@@ -9,6 +10,7 @@ export function createApiClient(options: CreateApiClientOptions) {
 
   return {
     transport,
+    auth: createAuthClient(transport),
     workspace: createWorkspaceClient(transport),
     clusters: createClustersClient(transport),
     summaries: createSummariesClient(transport)

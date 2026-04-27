@@ -20,6 +20,7 @@
     "@work-journal/config": "workspace:*"
   },
   "dependencies": {
+    "@work-journal/api-client": "workspace:*",
     "@clerk/expo": "^3.2.2",
     "@expo/metro-runtime": "^55.0.10",
     "@work-journal/domain": "workspace:*",

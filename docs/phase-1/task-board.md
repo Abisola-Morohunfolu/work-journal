@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M5 Delivery Baseline`
 
-Current recommended starting task: `P1-40`
+Current recommended starting task: `P1-41`
 
 Critical path active task: `none`
 
@@ -326,7 +326,7 @@ Next action: use the structured worker lifecycle logs and failure path as the ba
 
 ## P1-40 Wire clients to the shared API client
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-13`, `P1-15`, `P1-16`, `P1-24`
 
@@ -334,7 +334,7 @@ Deliverable: the universal client fetches authenticated workspace context throug
 
 Done when: web and mobile use the same API client path for workspace bootstrap
 
-Next action: connect the shell screens to a real workspace fetch call
+Next action: use the shared client bootstrap path as the data baseline for the placeholder core routes in `P1-41`
 
 ## P1-41 Add placeholder core screen routes
 

@@ -62,6 +62,44 @@ function createJsonResponse(body: unknown, init?: ResponseInit) {
 }
 
 describe("api client", () => {
+  it("fetches the authenticated session through the shared auth client", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
+      createJsonResponse({
+        session: {
+          status: "authenticated",
+          provider: "development",
+          externalUserId: "user_dev_maya",
+          email: "maya@acme.dev",
+          displayName: "Maya Adeyemi",
+          localUserId: "user_local_maya",
+          workspace: {
+            id: "ws_local_maya",
+            name: "Maya Adeyemi's Work Journal",
+            timezone: "Africa/Lagos"
+          },
+          workspaceId: "ws_local_maya"
+        }
+      })
+    );
+
+    const client = createApiClient({
+      baseUrl: "https://api.example.com/",
+      fetch: fetchMock,
+      getAccessToken: () => Promise.resolve("token_123")
+    });
+
+    const response = await client.auth.getSession();
+    const [calledUrl, calledInit] = fetchMock.mock.calls[0] ?? [];
+
+    expect(response.session.localUserId).toBe("user_local_maya");
+    expect(calledUrl).toBe("https://api.example.com/api/v1/auth/session");
+    expect(calledInit).toMatchObject({
+      headers: {
+        Authorization: "Bearer token_123"
+      }
+    });
+  });
+
   it("adds the bearer token and validates workspace responses", async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
       createJsonResponse({

@@ -1,7 +1,5 @@
-import {
-  authSessionResponseSchema,
-  type AuthSessionResponse
-} from "@work-journal/domain/auth";
+import { createApiClient } from "@work-journal/api-client";
+import type { AuthSessionResponse } from "@work-journal/domain/auth";
 
 export interface FetchResolvedAuthSessionOptions {
   accessToken: string;
@@ -18,18 +16,19 @@ export async function fetchResolvedAuthSession({
     throw new Error("No fetch implementation was provided for auth session bootstrap.");
   }
 
-  const response = await fetchImpl(`${apiUrl.replace(/\/+$/, "")}/api/v1/auth/session`, {
-    headers: {
-      Authorization: `Bearer ${accessToken}`
-    }
+  const client = createApiClient({
+    baseUrl: apiUrl,
+    fetch: fetchImpl,
+    getAccessToken: () => Promise.resolve(accessToken)
   });
-  const responseBody = (await response.json()) as unknown;
+  const authResponse = await client.auth.getSession();
+  const workspaceResponse = await client.workspace.getWorkspace();
 
-  if (!response.ok) {
-    throw new Error(
-      `Auth session bootstrap failed with status ${response.status}.`
-    );
-  }
-
-  return authSessionResponseSchema.parse(responseBody);
+  return {
+    session: {
+      ...authResponse.session,
+      workspace: workspaceResponse.workspace,
+      workspaceId: workspaceResponse.workspace.id
+    }
+  };
 }

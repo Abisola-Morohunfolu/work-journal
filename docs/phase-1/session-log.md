@@ -673,3 +673,51 @@ Decisions made:
 Next action:
 
 - start `P1-40 Wire clients to the shared API client`
+
+## Session Checkpoint
+
+Date: April 27, 2026
+
+Tasks finished:
+
+- `P1-40 Wire clients to the shared API client`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/mobile/package.json`
+- `apps/mobile/src/session/api-session.ts`
+- `packages/api-client/src/auth.ts`
+- `packages/api-client/src/client.ts`
+- `packages/api-client/src/client.test.ts`
+- `packages/api-client/src/index.ts`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm install --no-frozen-lockfile --store-dir /Users/mac/Documents/projects/work-journal/.pnpm-store`
+- `pnpm --dir packages/api-client test`
+- `pnpm --dir packages/api-client typecheck`
+- `pnpm --dir packages/api-client lint`
+- `pnpm --dir apps/mobile test`
+- `pnpm --dir apps/mobile typecheck`
+- `pnpm --dir apps/mobile lint`
+- `pnpm --dir apps/mobile build`
+
+Decisions made:
+
+- add an auth/session client surface to `packages/api-client` instead of leaving session bootstrap on a bespoke `fetch` path
+- keep the first-login bootstrap call and the dedicated workspace fetch as two explicit shared-client calls so the signed-in shell uses the same transport and auth plumbing as later feature work
+- wire the universal Expo session provider through the shared API client path, which automatically covers both web and mobile because they share the same session boundary code
+
+Next action:
+
+- start `P1-41 Add placeholder core screen routes`
