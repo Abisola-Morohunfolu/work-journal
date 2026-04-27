@@ -1,4 +1,4 @@
-import { PgBoss } from "pg-boss";
+import { createQueueClient } from "@work-journal/queue";
 
 import type { WorkerRuntimeConfig } from "./config";
 import type { WorkerJobDefinition } from "./jobs/sample-job";
@@ -33,16 +33,16 @@ export function createWorkerRuntime(
     };
   }
 
-  const boss = new PgBoss({
-    connectionString: config.databaseUrl,
-    schema: config.queueSchema
+  const queue = createQueueClient({
+    databaseUrl: config.databaseUrl,
+    queueSchema: config.queueSchema
   });
 
-  boss.on("error", (error: unknown) => {
+  queue.on("error", (error: unknown) => {
     console.error("[worker] pg-boss error", error);
   });
 
-  boss.on("warning", (warning: unknown) => {
+  queue.on("warning", (warning: unknown) => {
     console.warn("[worker] pg-boss warning", warning);
   });
 
@@ -50,12 +50,10 @@ export function createWorkerRuntime(
     mode: "pg-boss",
     registeredJobs,
     async start() {
-      await boss.start();
+      await queue.start();
 
       for (const job of jobs) {
-        await boss.work(job.name, async ([message]) => {
-          await job.handler(message?.data);
-        });
+        await queue.registerWorker(job);
       }
 
       console.info(
@@ -63,7 +61,7 @@ export function createWorkerRuntime(
       );
     },
     async stop() {
-      await boss.stop();
+      await queue.stop();
       console.info("[worker] stopped pg-boss worker runtime");
     }
   };

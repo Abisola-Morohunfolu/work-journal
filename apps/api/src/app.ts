@@ -2,6 +2,10 @@ import Fastify from "fastify";
 
 import { getApiAuthRuntimeConfig } from "./auth/config";
 import { createApiAuthService } from "./auth/service";
+import {
+  createInMemorySampleJobQueueService,
+  type SampleJobQueueService
+} from "./queue/service";
 import { getHealthSnapshot } from "./routes/health";
 import { v1Routes } from "./routes/v1";
 import {
@@ -13,6 +17,7 @@ export interface BuildApiAppOptions {
   env?: NodeJS.ProcessEnv;
   logger?: boolean;
   now?: () => Date;
+  sampleJobQueueService?: SampleJobQueueService;
   workspaceBootstrapService?: WorkspaceBootstrapService;
 }
 
@@ -24,6 +29,8 @@ export async function buildApiApp(options: BuildApiAppOptions = {}) {
   const workspaceBootstrapService =
     options.workspaceBootstrapService ??
     createInMemoryWorkspaceBootstrapService();
+  const sampleJobQueueService =
+    options.sampleJobQueueService ?? createInMemorySampleJobQueueService();
   const app = Fastify({
     logger: options.logger ?? false
   });
@@ -36,6 +43,7 @@ export async function buildApiApp(options: BuildApiAppOptions = {}) {
 
   app.register(v1Routes, {
     authService,
+    sampleJobQueueService,
     workspaceBootstrapService,
     prefix: "/api/v1",
     now

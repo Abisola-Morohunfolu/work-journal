@@ -1,0 +1,24 @@
+{
+  "name": "@work-journal/queue",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "clean": "node -e \"console.log('Nothing to clean yet for @work-journal/queue.')\""
+  },
+  "dependencies": {
+    "@work-journal/domain": "workspace:*",
+    "pg-boss": "^12.16.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@work-journal/config": "workspace:*"
+  }
+}

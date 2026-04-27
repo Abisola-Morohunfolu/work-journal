@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M4 Queue and Worker Baseline`
 
-Current recommended starting task: `P1-30`
+Current recommended starting task: `P1-31`
 
 Critical path active task: `none`
 
@@ -288,7 +288,7 @@ Next action: use the committed workspace endpoints as the client integration tar
 
 ## P1-30 Implement queue client and job registration
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-06`, `P1-18`
 
@@ -296,7 +296,7 @@ Deliverable: queue client abstraction used by API and worker
 
 Done when: the API can enqueue a job and the worker can consume it
 
-Next action: add a small shared queue adapter and register one sample job
+Next action: use the shared queue adapter and verified sample job path as the baseline for placeholder platform jobs in `P1-31`
 
 ## P1-31 Add sample platform jobs
 
@@ -418,5 +418,5 @@ Next action: add shared logging conventions and service health endpoints
 - [x] web shell works for an authenticated user through the universal client
 - [x] mobile shell works for an authenticated user through the universal client
 - [x] API connects to Postgres
-- [ ] worker can process sample jobs
+- [x] worker can process sample jobs
 - [ ] CI validates the repo

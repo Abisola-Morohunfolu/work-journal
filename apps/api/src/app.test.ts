@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { buildApiApp } from "./app";
+import type { SampleJobQueueService } from "./queue/service";
 import type { WorkspaceBootstrapService } from "./workspace/service";
 
 const fixedNow = () => new Date("2026-04-23T08:30:00.000Z");
@@ -32,9 +33,13 @@ function createWorkspaceBootstrapService(): WorkspaceBootstrapService {
 }
 
 async function createApp() {
+  const sampleJobQueueService: SampleJobQueueService = {
+    enqueueSampleJob: () => Promise.resolve("job_sample_1")
+  };
   const app = await buildApiApp({
-    now: fixedNow,
-    workspaceBootstrapService: createWorkspaceBootstrapService()
+      now: fixedNow,
+      sampleJobQueueService,
+      workspaceBootstrapService: createWorkspaceBootstrapService()
   });
 
   appsUnderTest.push(app);
@@ -172,6 +177,24 @@ describe("buildApiApp", () => {
         name: "Acme Platform Core",
         timezone: "UTC"
       }
+    });
+  });
+
+  it("enqueues the sample job for the authenticated workspace", async () => {
+    const app = await createApp();
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/api/v1/jobs/sample",
+      headers: {
+        authorization: "Bearer dev-work-journal-token"
+      }
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      jobId: "job_sample_1",
+      jobName: "worker.sample"
     });
   });
 });

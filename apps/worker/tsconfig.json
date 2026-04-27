@@ -1,5 +1,9 @@
 {
   "extends": "../../packages/config/typescript/node-service.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
   "include": [
     "src/**/*.ts"
   ]

@@ -1,20 +1,26 @@
-export const sampleJobName = "worker.sample";
+import {
+  sampleJobContract,
+  type QueueJobHandler,
+  type SampleJobPayload
+} from "@work-journal/queue";
 
-export interface WorkerJobDefinition {
+export interface WorkerJobDefinition<TPayload extends object = object>
+  extends QueueJobHandler<TPayload> {
   description: string;
-  handler: (payload: unknown) => Promise<void> | void;
-  name: string;
 }
 
-export const sampleJobDefinition: WorkerJobDefinition = {
+export const sampleJobName = sampleJobContract.name;
+
+export const sampleJobDefinition: WorkerJobDefinition<SampleJobPayload> = {
+  ...sampleJobContract,
   description: "Baseline sample handler used to prove worker registration during Phase 1.",
   handler: (payload) => {
     console.info(
       `[worker] sample job received payload: ${JSON.stringify(payload ?? {})}`
     );
   },
-  name: sampleJobName
 };
 
-export const defaultWorkerJobs: WorkerJobDefinition[] = [sampleJobDefinition];
-
+export const defaultWorkerJobs: WorkerJobDefinition<object>[] = [
+  sampleJobDefinition
+];

@@ -15,6 +15,6 @@
     "tsx": "^4.21.0"
   },
   "dependencies": {
-    "pg-boss": "^12.16.0"
+    "@work-journal/queue": "workspace:*"
   }
 }

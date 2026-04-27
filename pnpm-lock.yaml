@@ -41,6 +41,9 @@ importers:
       '@work-journal/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@work-journal/queue':
+        specifier: workspace:*
+        version: link:../../packages/queue
       drizzle-orm:
         specifier: ^0.44.7
         version: 0.44.7(@types/pg@8.20.0)(pg@8.20.0)
@@ -127,9 +130,9 @@ importers:
 
   apps/worker:
     dependencies:
-      pg-boss:
-        specifier: ^12.16.0
-        version: 12.16.0
+      '@work-journal/queue':
+        specifier: workspace:*
+        version: link:../../packages/queue
     devDependencies:
       '@work-journal/config':
         specifier: workspace:*
@@ -171,6 +174,22 @@ importers:
 
   packages/domain:
     dependencies:
+      zod:
+        specifier: ^4.3.6
+        version: 4.3.6
+    devDependencies:
+      '@work-journal/config':
+        specifier: workspace:*
+        version: link:../config
+
+  packages/queue:
+    dependencies:
+      '@work-journal/domain':
+        specifier: workspace:*
+        version: link:../domain
+      pg-boss:
+        specifier: ^12.16.0
+        version: 12.16.0
       zod:
         specifier: ^4.3.6
         version: 4.3.6

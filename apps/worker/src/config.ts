@@ -1,5 +1,6 @@
+import { DEFAULT_QUEUE_SCHEMA } from "@work-journal/queue";
+
 const DEFAULT_WORKER_NAME = "work-journal-worker";
-const DEFAULT_QUEUE_SCHEMA = "pgboss";
 
 export interface WorkerRuntimeConfig {
   databaseUrl?: string;
@@ -20,4 +21,3 @@ export function getWorkerRuntimeConfig(
     workerName: env.WORKER_NAME ?? DEFAULT_WORKER_NAME
   };
 }
-

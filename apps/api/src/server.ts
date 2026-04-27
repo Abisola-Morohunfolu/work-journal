@@ -1,3 +1,4 @@
+import { createQueueClient } from "@work-journal/queue";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
@@ -5,6 +6,7 @@ import { buildApiApp } from "./app";
 import { getApiRuntimeConfig } from "./config";
 import { getDatabasePoolConfig, verifyDatabaseConnection } from "./db";
 import * as schema from "./db/schema";
+import { createPgBossSampleJobQueueService } from "./queue/service";
 import { createDatabaseWorkspaceBootstrapService } from "./workspace/service";
 
 export async function startApiServer(
@@ -20,18 +22,25 @@ export async function startApiServer(
   const database = drizzle(databasePool, {
     schema
   });
+  const queueClient = createQueueClient({
+    databaseUrl: config.databaseUrl,
+    queueSchema: config.queueSchema
+  });
   const app = await buildApiApp({
     env,
     logger: config.nodeEnv !== "test",
+    sampleJobQueueService: createPgBossSampleJobQueueService(queueClient),
     workspaceBootstrapService: createDatabaseWorkspaceBootstrapService(database)
   });
 
   app.addHook("onClose", async () => {
+    await queueClient.stop();
     await databasePool.end();
   });
 
   try {
     await verifyDatabaseConnection(databasePool);
+    await queueClient.start();
     app.log.info("connected to postgres");
     await app.listen({
       host: config.host,

@@ -14,6 +14,7 @@ describe("getApiRuntimeConfig", () => {
       host: "127.0.0.1",
       nodeEnv: "development",
       port: 4000,
+      queueSchema: "pgboss",
     });
   });
 
@@ -23,11 +24,13 @@ describe("getApiRuntimeConfig", () => {
         DATABASE_SSL_MODE: "require",
         DATABASE_URL: "postgres://user:pass@db.internal:5432/work_journal",
         NODE_ENV: "production",
+        PG_BOSS_SCHEMA: "worker_jobs",
       }),
     ).toMatchObject({
       databaseSslMode: "require",
       databaseUrl: "postgres://user:pass@db.internal:5432/work_journal",
       nodeEnv: "production",
+      queueSchema: "worker_jobs",
     });
   });
 

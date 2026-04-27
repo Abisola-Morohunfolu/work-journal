@@ -1,3 +1,5 @@
+import { DEFAULT_QUEUE_SCHEMA } from "@work-journal/queue";
+
 import { getDatabaseEnvironmentConfig, type DatabaseEnvironmentConfig } from "./db/config";
 
 const DEFAULT_API_HOST = "127.0.0.1";
@@ -8,6 +10,7 @@ export interface ApiRuntimeConfig extends DatabaseEnvironmentConfig {
   host: string;
   nodeEnv: string;
   port: number;
+  queueSchema: string;
 }
 
 function parsePort(rawPort: string | undefined): number {
@@ -30,5 +33,6 @@ export function getApiRuntimeConfig(env: NodeJS.ProcessEnv = process.env): ApiRu
     host: env.API_HOST ?? DEFAULT_API_HOST,
     nodeEnv: env.NODE_ENV ?? DEFAULT_NODE_ENV,
     port: parsePort(env.API_PORT),
+    queueSchema: env.PG_BOSS_SCHEMA ?? DEFAULT_QUEUE_SCHEMA,
   };
 }

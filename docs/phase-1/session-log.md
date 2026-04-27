@@ -441,3 +441,86 @@ Decisions made:
 Next action:
 
 - start `P1-30 Implement queue client and job registration`
+
+## Session Checkpoint
+
+Date: April 25, 2026
+
+Tasks finished:
+
+- `P1-30 Implement queue client and job registration`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/api/.env.example`
+- `apps/api/package.json`
+- `apps/api/src/app.ts`
+- `apps/api/src/app.test.ts`
+- `apps/api/src/config.ts`
+- `apps/api/src/config.test.ts`
+- `apps/api/src/routes/v1.ts`
+- `apps/api/src/routes/jobs.ts`
+- `apps/api/src/queue/service.ts`
+- `apps/api/src/server.ts`
+- `apps/worker/package.json`
+- `apps/worker/tsconfig.json`
+- `apps/worker/src/config.ts`
+- `apps/worker/src/jobs/sample-job.ts`
+- `apps/worker/src/runtime.ts`
+- `packages/domain/package.json`
+- `packages/domain/src/index.ts`
+- `packages/domain/src/queue.ts`
+- `packages/domain/src/queue.test.ts`
+- `packages/queue/package.json`
+- `packages/queue/eslint.config.mjs`
+- `packages/queue/tsconfig.json`
+- `packages/queue/vitest.config.ts`
+- `packages/queue/src/index.ts`
+- `packages/queue/src/client.ts`
+- `packages/queue/src/client.test.ts`
+- `packages/queue/src/sample-job.ts`
+- `pnpm-lock.yaml`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm install --no-frozen-lockfile --store-dir /Users/mac/Documents/projects/work-journal/.pnpm-store`
+- `pnpm --dir packages/domain test`
+- `pnpm --dir packages/domain typecheck`
+- `pnpm --dir packages/domain lint`
+- `pnpm --dir packages/queue test`
+- `pnpm --dir packages/queue typecheck`
+- `pnpm --dir packages/queue lint`
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm --dir apps/worker test`
+- `pnpm --dir apps/worker typecheck`
+- `pnpm --dir apps/worker lint`
+- `pnpm db:start`
+- `env DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable pnpm db:migrate`
+- `env DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal PG_BOSS_SCHEMA=pgboss pnpm --dir apps/worker dev`
+- `env API_HOST=127.0.0.1 API_PORT=4010 NODE_ENV=development DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable PG_BOSS_SCHEMA=pgboss pnpm --dir apps/api dev`
+- `curl -sS -X POST -H 'Authorization: Bearer dev-work-journal-token' http://127.0.0.1:4010/api/v1/jobs/sample`
+- `pnpm db:stop`
+
+Decisions made:
+
+- add `packages/queue` as the shared `pg-boss` adapter layer so the API and worker use the same queue contract and lifecycle calls
+- create queues lazily and idempotently before publish and worker registration so startup order does not break local development
+- expose `POST /api/v1/jobs/sample` as the first authenticated enqueue path for proving API-to-worker delivery
+- keep sample-job payload contracts in shared packages so both the API enqueue path and worker handler validate the same shape
+- align the worker TypeScript module resolution with the API service so workspace package source imports stay compatible across both Node services
+
+Next action:
+
+- start `P1-31 Add sample platform jobs`
