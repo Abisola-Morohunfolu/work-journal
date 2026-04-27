@@ -18,5 +18,9 @@ export type ClusterRefreshJobPayload = PlatformJobContext & {
 
 export const clusterRefreshJobContract = {
   name: clusterRefreshJobName,
+  options: {
+    retryDelay: 1,
+    retryLimit: 2
+  },
   schema: clusterRefreshJobPayloadSchema
 } satisfies QueueJobContract<ClusterRefreshJobPayload>;

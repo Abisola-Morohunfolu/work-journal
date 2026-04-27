@@ -1,4 +1,5 @@
 import { startWorkerProcess } from "./process";
+import { logWorkerEvent, serializeWorkerError } from "./logging";
 
 async function main() {
   const handle = await startWorkerProcess();
@@ -10,7 +11,9 @@ async function main() {
     }
 
     shuttingDown = true;
-    console.info(`[worker] received ${signal}, shutting down`);
+    logWorkerEvent("info", "worker.process.shutdown_requested", {
+      signal
+    });
     await handle.stop();
     process.exitCode = 0;
   };
@@ -25,7 +28,8 @@ async function main() {
 }
 
 void main().catch((error: unknown) => {
-  console.error(error);
+  logWorkerEvent("error", "worker.process.crashed", {
+    error: serializeWorkerError(error)
+  });
   process.exitCode = 1;
 });
-

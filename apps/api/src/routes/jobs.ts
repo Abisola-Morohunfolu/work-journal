@@ -2,6 +2,7 @@ import {
   enqueueClusterRefreshJobInputSchema,
   enqueueConnectionSyncJobInputSchema,
   enqueueJobResponseSchema,
+  enqueueSampleJobInputSchema,
   enqueueSummaryGenerateJobInputSchema,
   type EnqueueJobResponse
 } from "@work-journal/domain/queue";
@@ -71,7 +72,9 @@ export const jobRoutes: FastifyPluginCallback<JobRoutesOptions> = (
       return;
     }
 
+    const input = enqueueSampleJobInputSchema.parse(request.body);
     const jobId = await options.platformJobQueueService.enqueueSampleJob({
+      failMode: input.failMode,
       requestedByUserId: context.localUserId,
       workspaceId: context.workspaceId
     });

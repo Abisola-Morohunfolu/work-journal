@@ -23,6 +23,7 @@ describe("createQueueClient", () => {
     );
 
     const jobId = await client.publish(sampleJobContract, {
+      failMode: "never",
       requestedAt: "2026-04-25T00:00:00.000Z",
       requestedByUserId: "user_local_maya",
       workspaceId: "ws_local_maya"
@@ -31,9 +32,13 @@ describe("createQueueClient", () => {
     expect(jobId).toBe("job_123");
     expect(boss.createQueue).toHaveBeenCalledWith("worker.sample");
     expect(boss.send).toHaveBeenCalledWith("worker.sample", {
+      failMode: "never",
       requestedAt: "2026-04-25T00:00:00.000Z",
       requestedByUserId: "user_local_maya",
       workspaceId: "ws_local_maya"
+    }, {
+      retryDelay: 1,
+      retryLimit: 2
     });
   });
 
@@ -41,11 +46,16 @@ describe("createQueueClient", () => {
     const handler = vi.fn();
     const work: BossLike["work"] = async <TPayload extends object>(
       _name: string,
-      workHandler: (messages: Array<{ data: TPayload } | undefined>) => Promise<void>
+      workHandler: (
+        messages: Array<{ data: TPayload; id: string; name: string } | undefined>
+      ) => Promise<void>
     ) => {
       await workHandler([
         {
+          id: "job_123",
+          name: "worker.sample",
           data: {
+            failMode: "never",
             requestedAt: "2026-04-25T00:00:00.000Z",
             requestedByUserId: "user_local_maya",
             workspaceId: "ws_local_maya"
@@ -79,9 +89,13 @@ describe("createQueueClient", () => {
 
     expect(boss.createQueue).toHaveBeenCalledWith("worker.sample");
     expect(handler).toHaveBeenCalledWith({
+      failMode: "never",
       requestedAt: "2026-04-25T00:00:00.000Z",
       requestedByUserId: "user_local_maya",
       workspaceId: "ws_local_maya"
+    }, {
+      jobId: "job_123",
+      jobName: "worker.sample"
     });
   });
 });

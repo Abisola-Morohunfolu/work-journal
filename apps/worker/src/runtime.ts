@@ -2,12 +2,53 @@ import { createQueueClient } from "@work-journal/queue";
 
 import type { WorkerRuntimeConfig } from "./config";
 import type { WorkerJobDefinition } from "./jobs";
+import { logWorkerEvent, serializeWorkerError } from "./logging";
 
 export interface WorkerRuntime {
   mode: "dry-run" | "pg-boss";
   registeredJobs: string[];
   start: () => Promise<void>;
   stop: () => Promise<void>;
+}
+
+function instrumentJob<TPayload extends object>(
+  job: WorkerJobDefinition<TPayload>,
+  workerName: string
+): WorkerJobDefinition<TPayload> {
+  return {
+    ...job,
+    async handler(payload, context) {
+      const startedAt = Date.now();
+
+      logWorkerEvent("info", "worker.job.started", {
+        jobId: context.jobId,
+        jobName: context.jobName,
+        payload,
+        workerName
+      });
+
+      try {
+        await job.handler(payload, context);
+
+        logWorkerEvent("info", "worker.job.succeeded", {
+          durationMs: Date.now() - startedAt,
+          jobId: context.jobId,
+          jobName: context.jobName,
+          workerName
+        });
+      } catch (error) {
+        logWorkerEvent("error", "worker.job.failed", {
+          durationMs: Date.now() - startedAt,
+          error: serializeWorkerError(error),
+          jobId: context.jobId,
+          jobName: context.jobName,
+          workerName
+        });
+
+        throw error;
+      }
+    }
+  };
 }
 
 export function createWorkerRuntime(
@@ -21,13 +62,20 @@ export function createWorkerRuntime(
       mode: "dry-run",
       registeredJobs,
       start() {
-        console.info(
-          `[worker] started in dry-run mode with jobs: ${registeredJobs.join(", ")}`
-        );
+        logWorkerEvent("info", "worker.runtime.started", {
+          mode: "dry-run",
+          registeredJobs,
+          workerName: config.workerName
+        });
+
         return Promise.resolve();
       },
       stop() {
-        console.info("[worker] stopped dry-run worker runtime");
+        logWorkerEvent("info", "worker.runtime.stopped", {
+          mode: "dry-run",
+          workerName: config.workerName
+        });
+
         return Promise.resolve();
       }
     };
@@ -39,11 +87,17 @@ export function createWorkerRuntime(
   });
 
   queue.on("error", (error: unknown) => {
-    console.error("[worker] pg-boss error", error);
+    logWorkerEvent("error", "worker.queue.error", {
+      error: serializeWorkerError(error),
+      workerName: config.workerName
+    });
   });
 
   queue.on("warning", (warning: unknown) => {
-    console.warn("[worker] pg-boss warning", warning);
+    logWorkerEvent("warn", "worker.queue.warning", {
+      warning,
+      workerName: config.workerName
+    });
   });
 
   return {
@@ -53,16 +107,27 @@ export function createWorkerRuntime(
       await queue.start();
 
       for (const job of jobs) {
-        await queue.registerWorker(job);
+        await queue.registerWorker(instrumentJob(job, config.workerName));
+
+        logWorkerEvent("info", "worker.job.registered", {
+          description: job.description,
+          jobName: job.name,
+          workerName: config.workerName
+        });
       }
 
-      console.info(
-        `[worker] started with pg-boss and jobs: ${registeredJobs.join(", ")}`
-      );
+      logWorkerEvent("info", "worker.runtime.started", {
+        mode: "pg-boss",
+        registeredJobs,
+        workerName: config.workerName
+      });
     },
     async stop() {
       await queue.stop();
-      console.info("[worker] stopped pg-boss worker runtime");
+      logWorkerEvent("info", "worker.runtime.stopped", {
+        mode: "pg-boss",
+        workerName: config.workerName
+      });
     }
   };
 }

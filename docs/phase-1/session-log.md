@@ -601,3 +601,75 @@ Decisions made:
 Next action:
 
 - start `P1-32 Add worker logging and failure visibility`
+
+## Session Checkpoint
+
+Date: April 27, 2026
+
+Tasks finished:
+
+- `P1-32 Add worker logging and failure visibility`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/api/src/queue/service.ts`
+- `apps/api/src/routes/jobs.ts`
+- `apps/worker/src/index.ts`
+- `apps/worker/src/runtime.ts`
+- `apps/worker/src/jobs/sample-job.ts`
+- `apps/worker/src/jobs/connection-sync.ts`
+- `apps/worker/src/jobs/cluster-refresh.ts`
+- `apps/worker/src/jobs/summary-generate.ts`
+- `apps/worker/src/logging.ts`
+- `packages/domain/src/queue.ts`
+- `packages/domain/src/queue.test.ts`
+- `packages/queue/src/client.ts`
+- `packages/queue/src/client.test.ts`
+- `packages/queue/src/sample-job.ts`
+- `packages/queue/src/connection-sync-job.ts`
+- `packages/queue/src/cluster-refresh-job.ts`
+- `packages/queue/src/summary-generate-job.ts`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm --dir packages/domain test`
+- `pnpm --dir packages/domain typecheck`
+- `pnpm --dir packages/domain lint`
+- `pnpm --dir packages/queue test`
+- `pnpm --dir packages/queue typecheck`
+- `pnpm --dir packages/queue lint`
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm --dir apps/worker test`
+- `pnpm --dir apps/worker typecheck`
+- `pnpm --dir apps/worker lint`
+- `pnpm db:start`
+- `env DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable pnpm db:migrate`
+- `env DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal PG_BOSS_SCHEMA=pgboss pnpm --dir apps/worker dev`
+- `env API_HOST=127.0.0.1 API_PORT=4010 NODE_ENV=development DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable PG_BOSS_SCHEMA=pgboss pnpm --dir apps/api dev`
+- `curl -sS -X POST -H 'Authorization: Bearer dev-work-journal-token' -H 'Content-Type: application/json' --data '{"provider":"github"}' http://127.0.0.1:4010/api/v1/jobs/connection-sync`
+- `curl -sS -X POST -H 'Authorization: Bearer dev-work-journal-token' -H 'Content-Type: application/json' --data '{"failMode":"always"}' http://127.0.0.1:4010/api/v1/jobs/sample`
+- `pnpm db:stop`
+
+Decisions made:
+
+- keep worker logs line-oriented JSON so job lifecycle and failure details can be inspected without attaching a debugger
+- log queue registration, runtime start and stop, job start, job success, job failure, and queue-level errors as distinct worker events
+- pass queue job ids through the shared queue adapter into worker handlers so repeated failures can be correlated to the same retried job
+- expose a development-only failure mode on the sample job payload so retry behavior and failure visibility can be exercised on demand
+- set explicit retry policy on the baseline job contracts instead of relying on implicit `pg-boss` defaults
+
+Next action:
+
+- start `P1-40 Wire clients to the shared API client`

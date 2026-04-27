@@ -1,17 +1,23 @@
 import { PgBoss } from "pg-boss";
-import type { ConstructorOptions } from "pg-boss";
+import type { ConstructorOptions, SendOptions } from "pg-boss";
 import type { ZodType } from "zod";
 
 export const DEFAULT_QUEUE_SCHEMA = "pgboss";
 
 export interface QueueJobContract<TPayload extends object> {
   name: string;
+  options?: Pick<SendOptions, "retryBackoff" | "retryDelay" | "retryLimit">;
   schema: ZodType<TPayload>;
+}
+
+export interface QueueJobContext {
+  jobId: string;
+  jobName: string;
 }
 
 export interface QueueJobHandler<TPayload extends object>
   extends QueueJobContract<TPayload> {
-  handler(payload: TPayload): Promise<void> | void;
+  handler(payload: TPayload, context: QueueJobContext): Promise<void> | void;
 }
 
 export interface QueueClientConfig {
@@ -21,12 +27,18 @@ export interface QueueClientConfig {
 
 interface QueueMessageEnvelope<TPayload extends object> {
   data: TPayload;
+  id: string;
+  name: string;
 }
 
 export interface BossLike {
   on: (event: "error" | "warning", handler: (value: unknown) => void) => unknown;
   createQueue: (name: string) => Promise<void>;
-  send: (name: string, data?: object | null) => Promise<string | null>;
+  send: (
+    name: string,
+    data?: object | null,
+    options?: Pick<SendOptions, "retryBackoff" | "retryDelay" | "retryLimit">
+  ) => Promise<string | null>;
   start: () => Promise<unknown>;
   stop: () => Promise<void>;
   work: <TPayload extends object>(
@@ -79,7 +91,7 @@ export function createQueueClient(
     async publish(job, payload) {
       await ensureQueue(job.name);
 
-      return boss.send(job.name, job.schema.parse(payload));
+      return boss.send(job.name, job.schema.parse(payload), job.options);
     },
     async registerWorker<TPayload extends object>(
       job: QueueJobHandler<TPayload>
@@ -89,8 +101,12 @@ export function createQueueClient(
       await boss
         .work(job.name, async ([message]) => {
           const payload = job.schema.parse(message?.data);
+          const context: QueueJobContext = {
+            jobId: message?.id ?? "unknown",
+            jobName: message?.name ?? job.name
+          };
 
-          await job.handler(payload);
+          await job.handler(payload, context);
         })
         .then(() => undefined);
     },

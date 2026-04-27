@@ -1,6 +1,7 @@
 import type {
   EnqueueClusterRefreshJobInput,
   EnqueueConnectionSyncJobInput,
+  EnqueueSampleJobInput,
   EnqueueSummaryGenerateJobInput
 } from "@work-journal/domain/queue";
 import {
@@ -17,7 +18,9 @@ interface AuthenticatedJobContext {
 }
 
 export interface PlatformJobQueueService {
-  enqueueSampleJob: (input: AuthenticatedJobContext) => Promise<string | null>;
+  enqueueSampleJob: (
+    input: AuthenticatedJobContext & EnqueueSampleJobInput
+  ) => Promise<string | null>;
   enqueueConnectionSyncJob: (
     input: AuthenticatedJobContext & EnqueueConnectionSyncJobInput
   ) => Promise<string | null>;
@@ -67,6 +70,7 @@ export function createPgBossPlatformJobQueueService(
   return {
     enqueueSampleJob(input) {
       return queueClient.publish(sampleJobContract, {
+        failMode: input.failMode,
         requestedAt: new Date().toISOString(),
         requestedByUserId: input.requestedByUserId,
         workspaceId: input.workspaceId

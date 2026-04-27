@@ -3,6 +3,7 @@ import {
   type ConnectionSyncJobPayload
 } from "@work-journal/queue";
 
+import { logWorkerEvent } from "../logging";
 import type { WorkerJobDefinition } from "./types";
 
 export const connectionSyncJobDefinition: WorkerJobDefinition<ConnectionSyncJobPayload> =
@@ -10,9 +11,11 @@ export const connectionSyncJobDefinition: WorkerJobDefinition<ConnectionSyncJobP
     ...connectionSyncJobContract,
     description:
       "Placeholder connection sync handler used to prove queue coverage for connector work.",
-    handler(payload) {
-      console.info(
-        `[worker] connection sync placeholder received payload: ${JSON.stringify(payload ?? {})}`
-      );
+    handler(payload, context) {
+      logWorkerEvent("info", "worker.job.connection_sync_placeholder", {
+        jobId: context.jobId,
+        jobName: context.jobName,
+        payload
+      });
     }
   };

@@ -2,13 +2,20 @@ import { z } from "zod";
 
 import { connectionProviderSchema } from "./enums";
 import { generateSummaryInputSchema } from "./summary";
-import { nonEmptyStringSchema } from "./shared";
-import { localDateSchema } from "./shared";
+import { localDateSchema, nonEmptyStringSchema } from "./shared";
 
 export const enqueueJobResponseSchema = z.object({
   jobId: nonEmptyStringSchema.nullable(),
   jobName: nonEmptyStringSchema
 });
+
+export const enqueueSampleJobInputSchema = z
+  .strictObject({
+    failMode: z.enum(["never", "always"]).default("never")
+  })
+  .default({
+    failMode: "never"
+  });
 
 export const enqueueConnectionSyncJobInputSchema = z.strictObject({
   provider: connectionProviderSchema
@@ -21,6 +28,7 @@ export const enqueueClusterRefreshJobInputSchema = z.strictObject({
 export const enqueueSummaryGenerateJobInputSchema = generateSummaryInputSchema;
 
 export type EnqueueJobResponse = z.infer<typeof enqueueJobResponseSchema>;
+export type EnqueueSampleJobInput = z.infer<typeof enqueueSampleJobInputSchema>;
 export type EnqueueConnectionSyncJobInput = z.infer<
   typeof enqueueConnectionSyncJobInputSchema
 >;

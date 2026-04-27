@@ -20,9 +20,9 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 ## Current Checkpoint
 
-Current milestone: `M4 Queue and Worker Baseline`
+Current milestone: `M5 Delivery Baseline`
 
-Current recommended starting task: `P1-32`
+Current recommended starting task: `P1-40`
 
 Critical path active task: `none`
 
@@ -312,7 +312,7 @@ Next action: use the placeholder platform jobs and enqueue routes as the baselin
 
 ## P1-32 Add worker logging and failure visibility
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-30`, `P1-31`
 
@@ -320,7 +320,7 @@ Deliverable: structured logs and visible failure path for worker jobs
 
 Done when: job success and failure are easy to inspect in development
 
-Next action: add structured logging plus a simple retry and failure-report pattern
+Next action: use the structured worker lifecycle logs and failure path as the baseline for broader platform observability in `P1-46`
 
 ## Milestone M5: Delivery Baseline
 
@@ -413,7 +413,7 @@ Next action: add shared logging conventions and service health endpoints
 - [x] M1 decisions are locked
 - [x] M2 repo skeleton is running
 - [x] M3 backend and auth baseline is complete
-- [ ] M4 queue and worker baseline is complete
+- [x] M4 queue and worker baseline is complete
 - [ ] M5 delivery baseline is complete
 - [x] web shell works for an authenticated user through the universal client
 - [x] mobile shell works for an authenticated user through the universal client

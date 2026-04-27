@@ -18,5 +18,9 @@ export type ConnectionSyncJobPayload = PlatformJobContext & {
 
 export const connectionSyncJobContract = {
   name: connectionSyncJobName,
+  options: {
+    retryDelay: 1,
+    retryLimit: 2
+  },
   schema: connectionSyncJobPayloadSchema
 } satisfies QueueJobContract<ConnectionSyncJobPayload>;

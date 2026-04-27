@@ -20,5 +20,9 @@ export type SummaryGenerateJobPayload = PlatformJobContext &
 
 export const summaryGenerateJobContract = {
   name: summaryGenerateJobName,
+  options: {
+    retryDelay: 1,
+    retryLimit: 2
+  },
   schema: summaryGenerateJobPayloadSchema
 } satisfies QueueJobContract<SummaryGenerateJobPayload>;

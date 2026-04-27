@@ -3,6 +3,7 @@ import {
   type SummaryGenerateJobPayload
 } from "@work-journal/queue";
 
+import { logWorkerEvent } from "../logging";
 import type { WorkerJobDefinition } from "./types";
 
 export const summaryGenerateJobDefinition: WorkerJobDefinition<SummaryGenerateJobPayload> =
@@ -10,9 +11,11 @@ export const summaryGenerateJobDefinition: WorkerJobDefinition<SummaryGenerateJo
     ...summaryGenerateJobContract,
     description:
       "Placeholder summary generation handler used to prove queue coverage for derived outputs.",
-    handler(payload) {
-      console.info(
-        `[worker] summary generation placeholder received payload: ${JSON.stringify(payload ?? {})}`
-      );
+    handler(payload, context) {
+      logWorkerEvent("info", "worker.job.summary_generate_placeholder", {
+        jobId: context.jobId,
+        jobName: context.jobName,
+        payload
+      });
     }
   };

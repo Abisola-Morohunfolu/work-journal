@@ -4,6 +4,7 @@ import {
   enqueueClusterRefreshJobInputSchema,
   enqueueConnectionSyncJobInputSchema,
   enqueueJobResponseSchema,
+  enqueueSampleJobInputSchema,
   enqueueSummaryGenerateJobInputSchema
 } from "./queue";
 
@@ -15,6 +16,12 @@ describe("queue contracts", () => {
     });
 
     expect(parsed.jobName).toBe("worker.sample");
+  });
+
+  it("defaults the sample enqueue request to non-failing mode", () => {
+    const parsed = enqueueSampleJobInputSchema.parse(undefined);
+
+    expect(parsed.failMode).toBe("never");
   });
 
   it("accepts a connector sync enqueue request", () => {
