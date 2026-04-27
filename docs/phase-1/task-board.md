@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M5 Delivery Baseline`
 
-Current recommended starting task: `P1-45`
+Current recommended starting task: `P1-46`
 
 Critical path active task: `none`
 
@@ -386,7 +386,7 @@ Next action: use the environment matrix as the input to the first hosted deploym
 
 ## P1-45 Add deployment baseline
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-07`, `P1-43`
 
@@ -394,7 +394,7 @@ Deliverable: initial deploy path for web, API, worker, and database
 
 Done when: the stack can be deployed to at least one non-local environment with documented steps
 
-Next action: wire one preview or staging deployment path for each runtime
+Next action: use the checked-in EAS build profiles, backend `start` commands, and staging deployment runbook as the baseline for observability in `P1-46`
 
 ## P1-46 Add platform observability baseline
 
@@ -414,7 +414,7 @@ Next action: add shared logging conventions and service health endpoints
 - [x] M2 repo skeleton is running
 - [x] M3 backend and auth baseline is complete
 - [x] M4 queue and worker baseline is complete
-- [ ] M5 delivery baseline is complete
+- [x] M5 delivery baseline is complete
 - [x] web shell works for an authenticated user through the universal client
 - [x] mobile shell works for an authenticated user through the universal client
 - [x] API connects to Postgres

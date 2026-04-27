@@ -893,3 +893,49 @@ Decisions made:
 Next action:
 
 - start `P1-45 Add deployment baseline`
+
+## Session Checkpoint
+
+Date: April 24, 2026
+
+Tasks finished:
+
+- `P1-45 Add deployment baseline`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/api/package.json`
+- `apps/mobile/eas.json`
+- `apps/worker/package.json`
+- `docs/phase-1/README.md`
+- `docs/phase-1/deployment-baseline.md`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm --dir apps/api start`
+- `pnpm --dir apps/worker start`
+- `cd apps/mobile && npx expo export --platform web`
+- `cd apps/mobile && eas deploy`
+- `cd apps/mobile && eas build --profile preview --platform ios`
+- `cd apps/mobile && eas build --profile preview --platform android`
+- `pnpm db:migrate`
+
+Decisions made:
+
+- use one documented `staging` deployment path as the Phase 1 completion bar instead of trying to introduce full production automation immediately
+- pin the Expo EAS build toolchain in `apps/mobile/eas.json` so hosted builds match the repo's `Node 22` and `pnpm 10.33.0` workspace baseline
+- use Railway start-command overrides for the shared monorepo services while keeping deployment settings platform-managed instead of checking in a premature Railway config file
+
+Next action:
+
+- start `P1-46 Add platform observability baseline`

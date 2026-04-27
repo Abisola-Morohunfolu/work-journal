@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "node --env-file-if-exists=.env.local --env-file-if-exists=.env --import tsx src/index.ts",
+    "start": "node --import tsx src/index.ts",
     "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
     "db:migrate": "drizzle-kit migrate --config=drizzle.config.ts",
     "db:check": "drizzle-kit check --config=drizzle.config.ts",

@@ -1,0 +1,23 @@
+{
+  "build": {
+    "base": {
+      "node": "22.12.0",
+      "corepack": true,
+      "pnpm": "10.33.0"
+    },
+    "development": {
+      "extends": "base",
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "extends": "base",
+      "distribution": "internal",
+      "channel": "preview"
+    },
+    "production": {
+      "extends": "base",
+      "channel": "production"
+    }
+  }
+}
