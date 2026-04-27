@@ -721,3 +721,46 @@ Decisions made:
 Next action:
 
 - start `P1-41 Add placeholder core screen routes`
+
+## Session Checkpoint
+
+Date: April 27, 2026
+
+Tasks finished:
+
+- `P1-41 Add placeholder core screen routes`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/mobile/app/+not-found.tsx`
+- `apps/mobile/app/(app)/index.tsx`
+- `apps/mobile/app/(app)/clusters/[clusterId].tsx`
+- `apps/mobile/app/(app)/summaries.tsx`
+- `apps/mobile/src/navigation/core-routes.ts`
+- `apps/mobile/src/navigation/core-routes.test.ts`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm --dir apps/mobile test`
+- `pnpm --dir apps/mobile typecheck`
+- `pnpm --dir apps/mobile lint`
+- `pnpm --dir apps/mobile build`
+
+Decisions made:
+
+- centralize the signed-in shell hrefs in one mobile navigation helper so Today, Cluster Detail, Summaries, and the not-found screen cannot drift
+- treat the existing fixture-backed Today, Cluster Detail, and Summaries screens as the official Phase 1 placeholder routes and add tests around their route-map behavior instead of duplicating the UI
+
+Next action:
+
+- start `P1-42 Add local developer runbook`

@@ -13,6 +13,10 @@ import {
 } from "../../../src/components/shell";
 import { clusterById } from "../../../src/fixtures/journal";
 import { toViewStyle } from "../../../src/lib/native-styles";
+import {
+  createSummariesRoute,
+  todayRouteHref
+} from "../../../src/navigation/core-routes";
 
 export default function ClusterDetailRoute() {
   const { clusterId } = useLocalSearchParams<{ clusterId?: string }>();
@@ -26,7 +30,7 @@ export default function ClusterDetailRoute() {
         subtitle="This placeholder route is wired, but the requested cluster ID does not exist in the shell fixture data."
         actions={
           <ActionRow>
-            <ActionLinkButton href="/" label="Back to Today" variant="primary" />
+            <ActionLinkButton href={todayRouteHref} label="Back to Today" variant="primary" />
           </ActionRow>
         }
       >
@@ -44,8 +48,12 @@ export default function ClusterDetailRoute() {
       subtitle={cluster.summary}
       actions={
         <ActionRow>
-          <ActionLinkButton href="/" label="Back to Today" variant="ghost" />
-          <ActionLinkButton href="/summaries?type=weekly" label="Open summaries" variant="primary" />
+          <ActionLinkButton href={todayRouteHref} label="Back to Today" variant="ghost" />
+          <ActionLinkButton
+            href={createSummariesRoute("weekly")}
+            label="Open summaries"
+            variant="primary"
+          />
         </ActionRow>
       }
     >
@@ -81,4 +89,3 @@ export default function ClusterDetailRoute() {
     </ScreenShell>
   );
 }
-

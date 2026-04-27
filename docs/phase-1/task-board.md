@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M5 Delivery Baseline`
 
-Current recommended starting task: `P1-41`
+Current recommended starting task: `P1-42`
 
 Critical path active task: `none`
 
@@ -338,7 +338,7 @@ Next action: use the shared client bootstrap path as the data baseline for the p
 
 ## P1-41 Add placeholder core screen routes
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-15`, `P1-16`, `P1-14`
 
@@ -346,7 +346,7 @@ Deliverable: navigable placeholder routes for Today, Cluster Detail, and Summari
 
 Done when: a signed-in user can navigate the three core screens on web and mobile
 
-Next action: add minimal placeholder screen components using the shared UI primitives
+Next action: use the explicit core-route map and placeholder screens as the navigation baseline for the local full-stack runbook in `P1-42`
 
 ## P1-42 Add local developer runbook
 

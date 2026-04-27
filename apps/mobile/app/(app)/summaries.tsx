@@ -11,18 +11,14 @@ import {
   SurfaceCard
 } from "../../src/components/shell";
 import { summaryByType, type SummaryType } from "../../src/fixtures/journal";
-
-function resolveSummaryType(value: string | string[] | undefined): SummaryType {
-  if (value === "standup" || value === "weekly") {
-    return value;
-  }
-
-  return "daily";
-}
+import {
+  resolveSummaryRouteType,
+  todayRouteHref
+} from "../../src/navigation/core-routes";
 
 export default function SummariesRoute() {
   const { type } = useLocalSearchParams<{ type?: string | string[] }>();
-  const summaryType = resolveSummaryType(type);
+  const summaryType: SummaryType = resolveSummaryRouteType(type);
   const summary = summaryByType[summaryType];
 
   return (
@@ -32,7 +28,7 @@ export default function SummariesRoute() {
       subtitle={summary.subtitle}
       actions={
         <ActionRow>
-          <ActionLinkButton href="/" label="Back to Today" variant="ghost" />
+          <ActionLinkButton href={todayRouteHref} label="Back to Today" variant="ghost" />
           <ActionButton label="Copy output" variant="primary" />
         </ActionRow>
       }
@@ -59,4 +55,3 @@ export default function SummariesRoute() {
     </ScreenShell>
   );
 }
-

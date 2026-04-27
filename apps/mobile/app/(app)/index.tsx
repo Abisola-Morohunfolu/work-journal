@@ -13,6 +13,10 @@ import {
 } from "../../src/components/shell";
 import { workdaySnapshot } from "../../src/fixtures/journal";
 import { toViewStyle } from "../../src/lib/native-styles";
+import {
+  createClusterDetailRoute,
+  createSummariesRoute
+} from "../../src/navigation/core-routes";
 
 export default function TodayRoute() {
   return (
@@ -24,7 +28,7 @@ export default function TodayRoute() {
         <ActionRow>
           <ActionButton label="Add note" variant="primary" />
           <ActionButton label="Add work block" />
-          <ActionLinkButton href="/summaries?type=daily" label="Open summaries" />
+          <ActionLinkButton href={createSummariesRoute("daily")} label="Open summaries" />
         </ActionRow>
       }
     >
@@ -51,12 +55,19 @@ export default function TodayRoute() {
           <MetaText>{cluster.supportingEvidence}</MetaText>
 
           <ActionRow>
-            <ActionLinkButton href={`/clusters/${cluster.id}`} label="Open cluster" variant="primary" />
-            <ActionLinkButton href="/summaries?type=standup" label="Standup draft" variant="ghost" />
+            <ActionLinkButton
+              href={createClusterDetailRoute(cluster.id)}
+              label="Open cluster"
+              variant="primary"
+            />
+            <ActionLinkButton
+              href={createSummariesRoute("standup")}
+              label="Standup draft"
+              variant="ghost"
+            />
           </ActionRow>
         </SurfaceCard>
       ))}
     </ScreenShell>
   );
 }
-

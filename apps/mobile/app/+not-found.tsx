@@ -1,4 +1,5 @@
 import { ScreenShell, SectionHeader, ActionLinkButton, ActionRow, SurfaceCard, BodyText } from "../src/components/shell";
+import { knownCoreRoutes, todayRouteHref } from "../src/navigation/core-routes";
 
 export default function NotFoundRoute() {
   return (
@@ -8,7 +9,7 @@ export default function NotFoundRoute() {
       subtitle="The shell is wired, but this path is not part of the MVP navigation map."
       actions={
         <ActionRow>
-          <ActionLinkButton href="/" label="Back to Today" variant="primary" />
+          <ActionLinkButton href={todayRouteHref} label="Back to Today" variant="primary" />
         </ActionRow>
       }
     >
@@ -18,9 +19,9 @@ export default function NotFoundRoute() {
         body="The current Phase 1 shell only includes Today, Cluster Detail, and Summaries."
       />
       <SurfaceCard title="Known routes" meta="MVP shell map">
-        <BodyText>/</BodyText>
-        <BodyText>/clusters/[clusterId]</BodyText>
-        <BodyText>/summaries?type=daily|standup|weekly</BodyText>
+        {knownCoreRoutes.map((route) => (
+          <BodyText key={route}>{route}</BodyText>
+        ))}
       </SurfaceCard>
     </ScreenShell>
   );
