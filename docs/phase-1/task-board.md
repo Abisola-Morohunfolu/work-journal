@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M5 Delivery Baseline`
 
-Current recommended starting task: `P1-42`
+Current recommended starting task: `P1-43`
 
 Critical path active task: `none`
 
@@ -350,7 +350,7 @@ Next action: use the explicit core-route map and placeholder screens as the navi
 
 ## P1-42 Add local developer runbook
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`, `P1-15`, `P1-16`, `P1-17`, `P1-18`, `P1-20`
 
@@ -358,7 +358,7 @@ Deliverable: setup instructions for running the full stack locally
 
 Done when: a new developer can follow one document to start web, mobile, API, worker, and Postgres
 
-Next action: write the runbook after the first local end-to-end path is proven
+Next action: use the consolidated local workflow as the operator baseline for CI and deployment tasks starting in `P1-43`
 
 ## P1-43 Add CI baseline
 

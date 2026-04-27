@@ -764,3 +764,51 @@ Decisions made:
 Next action:
 
 - start `P1-42 Add local developer runbook`
+
+## Session Checkpoint
+
+Date: April 27, 2026
+
+Tasks finished:
+
+- `P1-42 Add local developer runbook`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `README.md`
+- `apps/api/README.md`
+- `apps/mobile/README.md`
+- `apps/worker/README.md`
+- `docs/phase-1/README.md`
+- `docs/phase-1/local-dev-runbook.md`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm install --no-frozen-lockfile`
+- `pnpm db:start`
+- `pnpm db:migrate`
+- `pnpm --dir apps/api dev`
+- `pnpm --dir apps/worker dev`
+- `pnpm --dir apps/mobile dev:web`
+- `pnpm --dir apps/mobile dev:mobile`
+- `pnpm db:stop`
+
+Decisions made:
+
+- keep one canonical local-stack document for Phase 1 instead of splitting startup guidance across the root README, app READMEs, and the Postgres-only runbook
+- document both the recommended multi-terminal workflow and the optional root `pnpm dev` shortcut, while keeping Postgres lifecycle explicit
+- include one success-path job enqueue and one failure-path sample enqueue in the runbook so local operators can verify both normal worker behavior and retry visibility
+
+Next action:
+
+- start `P1-43 Add CI baseline`

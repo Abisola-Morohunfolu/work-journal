@@ -16,4 +16,7 @@ Current scope:
 - Drizzle schema and migration pipeline for local users, external identities, and workspaces
 - inject-based tests for baseline service behavior
 
-Local setup is documented in [../../docs/phase-1/local-postgres-runbook.md](../../docs/phase-1/local-postgres-runbook.md).
+Local setup is documented in:
+
+- [../../docs/phase-1/local-dev-runbook.md](../../docs/phase-1/local-dev-runbook.md)
+- [../../docs/phase-1/local-postgres-runbook.md](../../docs/phase-1/local-postgres-runbook.md)

@@ -37,4 +37,6 @@ Before installing dependencies or running the workspace, use `Node 22.x` and Cor
 
 Local Postgres for the API and worker is documented in [docs/phase-1/local-postgres-runbook.md](./docs/phase-1/local-postgres-runbook.md).
 
+The full local stack flow for Postgres, API, worker, and Expo web/mobile is documented in [docs/phase-1/local-dev-runbook.md](./docs/phase-1/local-dev-runbook.md).
+
 The Phase 1 database workflow now uses Drizzle migrations through `pnpm db:generate`, `pnpm db:migrate`, and `pnpm db:check`.

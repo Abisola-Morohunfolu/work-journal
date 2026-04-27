@@ -13,3 +13,5 @@ Current scope:
 - signed-in placeholder shell with an explicit auth boundary
 - placeholder routes for `Today`, `Cluster Detail`, and `Summaries`
 - shared shell styling built from `@work-journal/ui`
+
+Start the full local stack from [../../docs/phase-1/local-dev-runbook.md](../../docs/phase-1/local-dev-runbook.md).
