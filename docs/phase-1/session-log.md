@@ -850,3 +850,46 @@ Decisions made:
 Next action:
 
 - start `P1-44 Add environment and secret management docs`
+
+## Session Checkpoint
+
+Date: April 27, 2026
+
+Tasks finished:
+
+- `P1-44 Add environment and secret management docs`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `docs/phase-1/README.md`
+- `docs/phase-1/environment-matrix.md`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- inspect `apps/api/.env.example`
+- inspect `apps/worker/.env.example`
+- inspect `apps/mobile/.env.example`
+- inspect `apps/api/src/auth/config.ts`
+- inspect `apps/api/src/config.ts`
+- inspect `apps/worker/src/config.ts`
+- inspect `apps/mobile/src/session/auth-config.ts`
+
+Decisions made:
+
+- treat the Phase 1 environment matrix as the single source of truth for variable purpose, exposure level, owner, and deployment source
+- keep CI secrets out of scope until the workflow needs deploy or hosted integration access, and document them here before enabling those checks
+- document development auth variables explicitly as local fallback configuration rather than letting them masquerade as production auth inputs
+
+Next action:
+
+- start `P1-45 Add deployment baseline`

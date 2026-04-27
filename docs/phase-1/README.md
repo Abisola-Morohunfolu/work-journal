@@ -9,6 +9,7 @@ Artifacts:
 - [Resume Protocol](./resume-protocol.md)
 - [Session Log](./session-log.md)
 - [Local Developer Runbook](./local-dev-runbook.md)
+- [Environment And Secret Matrix](./environment-matrix.md)
 - [Local Postgres Runbook](./local-postgres-runbook.md)
 - [Decisions](./decisions/README.md)
 

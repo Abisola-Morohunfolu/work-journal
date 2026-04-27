@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M5 Delivery Baseline`
 
-Current recommended starting task: `P1-44`
+Current recommended starting task: `P1-45`
 
 Critical path active task: `none`
 
@@ -374,7 +374,7 @@ Next action: use the CI command baseline as the validation source when documenti
 
 ## P1-44 Add environment and secret management docs
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-07`, `P1-22`, `P1-20`, `P1-30`
 
@@ -382,7 +382,7 @@ Deliverable: documented environment variable inventory and secret ownership
 
 Done when: local and deployed environments have a single reference for required config
 
-Next action: create an environment matrix listing variable name, purpose, source, and consumer
+Next action: use the environment matrix as the input to the first hosted deployment baseline in `P1-45`
 
 ## P1-45 Add deployment baseline
 
