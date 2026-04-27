@@ -524,3 +524,80 @@ Decisions made:
 Next action:
 
 - start `P1-31 Add sample platform jobs`
+
+## Session Checkpoint
+
+Date: April 27, 2026
+
+Tasks finished:
+
+- `P1-31 Add sample platform jobs`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/api/src/app.test.ts`
+- `apps/api/src/app.ts`
+- `apps/api/src/queue/service.ts`
+- `apps/api/src/routes/jobs.ts`
+- `apps/api/src/routes/v1.ts`
+- `apps/api/src/server.ts`
+- `apps/worker/src/jobs/index.ts`
+- `apps/worker/src/jobs/types.ts`
+- `apps/worker/src/jobs/sample-job.ts`
+- `apps/worker/src/jobs/connection-sync.ts`
+- `apps/worker/src/jobs/cluster-refresh.ts`
+- `apps/worker/src/jobs/summary-generate.ts`
+- `apps/worker/src/process.ts`
+- `apps/worker/src/runtime.ts`
+- `apps/worker/src/runtime.test.ts`
+- `packages/domain/src/queue.ts`
+- `packages/domain/src/queue.test.ts`
+- `packages/queue/src/index.ts`
+- `packages/queue/src/platform-job-context.ts`
+- `packages/queue/src/connection-sync-job.ts`
+- `packages/queue/src/cluster-refresh-job.ts`
+- `packages/queue/src/summary-generate-job.ts`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm --dir packages/domain test`
+- `pnpm --dir packages/domain typecheck`
+- `pnpm --dir packages/domain lint`
+- `pnpm --dir packages/queue test`
+- `pnpm --dir packages/queue typecheck`
+- `pnpm --dir packages/queue lint`
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm --dir apps/worker test`
+- `pnpm --dir apps/worker typecheck`
+- `pnpm --dir apps/worker lint`
+- `pnpm db:start`
+- `env DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable pnpm db:migrate`
+- `env DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal PG_BOSS_SCHEMA=pgboss pnpm --dir apps/worker dev`
+- `env API_HOST=127.0.0.1 API_PORT=4010 NODE_ENV=development DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/work_journal DATABASE_SSL_MODE=disable PG_BOSS_SCHEMA=pgboss pnpm --dir apps/api dev`
+- `curl -sS -X POST -H 'Authorization: Bearer dev-work-journal-token' -H 'Content-Type: application/json' --data '{"provider":"github"}' http://127.0.0.1:4010/api/v1/jobs/connection-sync`
+- `curl -sS -X POST -H 'Authorization: Bearer dev-work-journal-token' -H 'Content-Type: application/json' --data '{"localDate":"2026-04-25"}' http://127.0.0.1:4010/api/v1/jobs/cluster-refresh`
+- `curl -sS -X POST -H 'Authorization: Bearer dev-work-journal-token' -H 'Content-Type: application/json' --data '{"summaryType":"standup","periodStart":"2026-04-21","periodEnd":"2026-04-25","clusterIds":["clu_123"]}' http://127.0.0.1:4010/api/v1/jobs/summary-generate`
+- `pnpm db:stop`
+
+Decisions made:
+
+- use the queue naming conventions from `P1-06` for the first real platform placeholders: `connection.sync.requested`, `cluster.refresh.requested`, and `summary.generate.requested`
+- keep the public enqueue request bodies minimal and domain-shaped while adding auth and workspace context only inside the server-side queue producer
+- keep placeholder handlers explicit and separate in the worker registry so later real implementations can replace them job by job
+- reuse the summary generation input contract for the summary enqueue path instead of inventing a second summary request shape just for the worker boundary
+
+Next action:
+
+- start `P1-32 Add worker logging and failure visibility`

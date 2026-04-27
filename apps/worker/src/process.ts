@@ -1,5 +1,5 @@
 import { getWorkerRuntimeConfig } from "./config";
-import { defaultWorkerJobs } from "./jobs/sample-job";
+import { defaultWorkerJobs } from "./jobs";
 import { createWorkerRuntime, type WorkerRuntime } from "./runtime";
 
 export interface WorkerProcessHandle {
@@ -29,4 +29,3 @@ export async function startWorkerProcess(
     }
   };
 }
-

@@ -1,7 +1,7 @@
 import { createQueueClient } from "@work-journal/queue";
 
 import type { WorkerRuntimeConfig } from "./config";
-import type { WorkerJobDefinition } from "./jobs/sample-job";
+import type { WorkerJobDefinition } from "./jobs";
 
 export interface WorkerRuntime {
   mode: "dry-run" | "pg-boss";

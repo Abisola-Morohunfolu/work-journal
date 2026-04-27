@@ -1,10 +1,32 @@
 import { z } from "zod";
 
+import { connectionProviderSchema } from "./enums";
+import { generateSummaryInputSchema } from "./summary";
 import { nonEmptyStringSchema } from "./shared";
+import { localDateSchema } from "./shared";
 
 export const enqueueJobResponseSchema = z.object({
   jobId: nonEmptyStringSchema.nullable(),
   jobName: nonEmptyStringSchema
 });
 
+export const enqueueConnectionSyncJobInputSchema = z.strictObject({
+  provider: connectionProviderSchema
+});
+
+export const enqueueClusterRefreshJobInputSchema = z.strictObject({
+  localDate: localDateSchema
+});
+
+export const enqueueSummaryGenerateJobInputSchema = generateSummaryInputSchema;
+
 export type EnqueueJobResponse = z.infer<typeof enqueueJobResponseSchema>;
+export type EnqueueConnectionSyncJobInput = z.infer<
+  typeof enqueueConnectionSyncJobInputSchema
+>;
+export type EnqueueClusterRefreshJobInput = z.infer<
+  typeof enqueueClusterRefreshJobInputSchema
+>;
+export type EnqueueSummaryGenerateJobInput = z.infer<
+  typeof enqueueSummaryGenerateJobInputSchema
+>;

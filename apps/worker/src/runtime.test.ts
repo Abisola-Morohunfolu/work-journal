@@ -1,9 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { defaultWorkerJobs } from "./jobs/sample-job";
+import { defaultWorkerJobs } from "./jobs";
 import { createWorkerRuntime } from "./runtime";
 
 describe("createWorkerRuntime", () => {
+  const expectedJobs = [
+    "worker.sample",
+    "connection.sync.requested",
+    "cluster.refresh.requested",
+    "summary.generate.requested"
+  ];
+
   it("creates a dry-run worker without a database URL", async () => {
     const runtime = createWorkerRuntime(
       {
@@ -15,7 +22,7 @@ describe("createWorkerRuntime", () => {
     );
 
     expect(runtime.mode).toBe("dry-run");
-    expect(runtime.registeredJobs).toEqual(["worker.sample"]);
+    expect(runtime.registeredJobs).toEqual(expectedJobs);
 
     await runtime.start();
     await runtime.stop();
@@ -33,6 +40,6 @@ describe("createWorkerRuntime", () => {
     );
 
     expect(runtime.mode).toBe("pg-boss");
-    expect(runtime.registeredJobs).toEqual(["worker.sample"]);
+    expect(runtime.registeredJobs).toEqual(expectedJobs);
   });
 });

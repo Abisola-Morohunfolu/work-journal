@@ -6,7 +6,7 @@ import { buildApiApp } from "./app";
 import { getApiRuntimeConfig } from "./config";
 import { getDatabasePoolConfig, verifyDatabaseConnection } from "./db";
 import * as schema from "./db/schema";
-import { createPgBossSampleJobQueueService } from "./queue/service";
+import { createPgBossPlatformJobQueueService } from "./queue/service";
 import { createDatabaseWorkspaceBootstrapService } from "./workspace/service";
 
 export async function startApiServer(
@@ -29,7 +29,7 @@ export async function startApiServer(
   const app = await buildApiApp({
     env,
     logger: config.nodeEnv !== "test",
-    sampleJobQueueService: createPgBossSampleJobQueueService(queueClient),
+    platformJobQueueService: createPgBossPlatformJobQueueService(queueClient),
     workspaceBootstrapService: createDatabaseWorkspaceBootstrapService(database)
   });
 

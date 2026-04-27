@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M4 Queue and Worker Baseline`
 
-Current recommended starting task: `P1-31`
+Current recommended starting task: `P1-32`
 
 Critical path active task: `none`
 
@@ -300,7 +300,7 @@ Next action: use the shared queue adapter and verified sample job path as the ba
 
 ## P1-31 Add sample platform jobs
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-30`
 
@@ -308,7 +308,7 @@ Deliverable: placeholder jobs for connector sync, cluster recompute, and summary
 
 Done when: all three job types can be queued and observed even if they only log placeholder work
 
-Next action: implement no-op jobs with consistent payload contracts
+Next action: use the placeholder platform jobs and enqueue routes as the baseline for structured worker lifecycle logging in `P1-32`
 
 ## P1-32 Add worker logging and failure visibility
 

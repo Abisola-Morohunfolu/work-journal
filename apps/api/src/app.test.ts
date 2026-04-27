@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { buildApiApp } from "./app";
-import type { SampleJobQueueService } from "./queue/service";
+import type { PlatformJobQueueService } from "./queue/service";
 import type { WorkspaceBootstrapService } from "./workspace/service";
 
 const fixedNow = () => new Date("2026-04-23T08:30:00.000Z");
@@ -33,13 +33,16 @@ function createWorkspaceBootstrapService(): WorkspaceBootstrapService {
 }
 
 async function createApp() {
-  const sampleJobQueueService: SampleJobQueueService = {
-    enqueueSampleJob: () => Promise.resolve("job_sample_1")
+  const platformJobQueueService: PlatformJobQueueService = {
+    enqueueSampleJob: () => Promise.resolve("job_sample_1"),
+    enqueueConnectionSyncJob: () => Promise.resolve("job_connection_sync_1"),
+    enqueueClusterRefreshJob: () => Promise.resolve("job_cluster_refresh_1"),
+    enqueueSummaryGenerateJob: () => Promise.resolve("job_summary_generate_1")
   };
   const app = await buildApiApp({
-      now: fixedNow,
-      sampleJobQueueService,
-      workspaceBootstrapService: createWorkspaceBootstrapService()
+    now: fixedNow,
+    platformJobQueueService,
+    workspaceBootstrapService: createWorkspaceBootstrapService()
   });
 
   appsUnderTest.push(app);
@@ -195,6 +198,72 @@ describe("buildApiApp", () => {
     expect(response.json()).toEqual({
       jobId: "job_sample_1",
       jobName: "worker.sample"
+    });
+  });
+
+  it("enqueues the connector sync placeholder job", async () => {
+    const app = await createApp();
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/api/v1/jobs/connection-sync",
+      headers: {
+        authorization: "Bearer dev-work-journal-token"
+      },
+      payload: {
+        provider: "github"
+      }
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      jobId: "job_connection_sync_1",
+      jobName: "connection.sync.requested"
+    });
+  });
+
+  it("enqueues the cluster refresh placeholder job", async () => {
+    const app = await createApp();
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/api/v1/jobs/cluster-refresh",
+      headers: {
+        authorization: "Bearer dev-work-journal-token"
+      },
+      payload: {
+        localDate: "2026-04-25"
+      }
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      jobId: "job_cluster_refresh_1",
+      jobName: "cluster.refresh.requested"
+    });
+  });
+
+  it("enqueues the summary generation placeholder job", async () => {
+    const app = await createApp();
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/api/v1/jobs/summary-generate",
+      headers: {
+        authorization: "Bearer dev-work-journal-token"
+      },
+      payload: {
+        summaryType: "standup",
+        periodStart: "2026-04-21",
+        periodEnd: "2026-04-25",
+        clusterIds: ["clu_123"]
+      }
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      jobId: "job_summary_generate_1",
+      jobName: "summary.generate.requested"
     });
   });
 });
