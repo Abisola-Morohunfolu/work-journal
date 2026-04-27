@@ -47,6 +47,12 @@ export function ScreenShell({
   title: string;
 }>) {
   const session = usePlaceholderSession();
+  const sessionCardTone: SurfaceTone = session.lastErrorMessage
+    ? "danger"
+    : "muted";
+  const sessionStatusTone: ChipTone = session.lastErrorMessage
+    ? "warning"
+    : "success";
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={toViewStyle(screenStyles.container)}>
@@ -55,15 +61,18 @@ export function ScreenShell({
           <SurfaceCard
             title={session.workspace.name}
             meta={`Signed in placeholder • ${session.user.name}`}
-            tone="muted"
+            tone={sessionCardTone}
           >
             <BodyText>{session.workspace.description}</BodyText>
             <View style={toViewStyle({ display: "flex", flexDirection: "row", flexWrap: "wrap", gap: 8 })}>
               <Chip label={session.user.role} tone="accent" />
               <Chip label={session.workspace.timezone} tone="neutral" />
-              <Chip label={session.workspace.syncStatus} tone="success" />
+              <Chip label={session.workspace.syncStatus} tone={sessionStatusTone} />
             </View>
             <MetaText>{session.user.email}</MetaText>
+            {session.lastErrorMessage ? (
+              <MetaText>{session.lastErrorMessage}</MetaText>
+            ) : null}
           </SurfaceCard>
         ) : null}
 

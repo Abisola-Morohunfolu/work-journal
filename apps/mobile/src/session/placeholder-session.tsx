@@ -12,6 +12,11 @@ import {
   type PropsWithChildren
 } from "react";
 
+import {
+  formatClientErrorMessage,
+  logClientEvent,
+  serializeClientError
+} from "../observability/logging";
 import { getMobileAuthRuntimeConfig } from "./auth-config";
 import { fetchResolvedAuthSession } from "./api-session";
 import {
@@ -70,8 +75,18 @@ function DevelopmentSessionProvider({ children }: PropsWithChildren) {
             runtimeConfig.developmentBearerToken
           )
         );
-      } catch {
-        setSession(createBootstrapFallbackSession(nextSession));
+      } catch (error) {
+        logClientEvent("warn", "client.auth.bootstrap_fallback", {
+          error: serializeClientError(error),
+          mode: "development"
+        });
+        setSession(
+          createBootstrapFallbackSession(
+            nextSession,
+            "Workspace bootstrap unavailable",
+            formatClientErrorMessage(error, "Unable to reach the API bootstrap flow.")
+          )
+        );
       }
     },
     signOut: () => {
@@ -128,7 +143,15 @@ function ClerkSessionBridge({ children }: PropsWithChildren) {
     void getToken()
       .then(async (accessToken) => {
         if (!accessToken) {
-          return createBootstrapFallbackSession(nextSession, "Clerk session active");
+          logClientEvent("warn", "client.auth.token_missing", {
+            mode: "clerk"
+          });
+
+          return createBootstrapFallbackSession(
+            nextSession,
+            "Clerk session active",
+            "Clerk session is active, but no API access token was available."
+          );
         }
 
         return resolveSessionFromApi(nextSession, accessToken);
@@ -138,9 +161,19 @@ function ClerkSessionBridge({ children }: PropsWithChildren) {
           setSession(resolvedSession);
         }
       })
-      .catch(() => {
+      .catch((error) => {
         if (!cancelled) {
-          setSession(createBootstrapFallbackSession(nextSession));
+          logClientEvent("warn", "client.auth.bootstrap_fallback", {
+            error: serializeClientError(error),
+            mode: "clerk"
+          });
+          setSession(
+            createBootstrapFallbackSession(
+              nextSession,
+              "Workspace bootstrap unavailable",
+              formatClientErrorMessage(error, "Unable to load workspace from API.")
+            )
+          );
         }
       });
 

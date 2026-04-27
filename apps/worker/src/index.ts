@@ -3,6 +3,10 @@ import { logWorkerEvent, serializeWorkerError } from "./logging";
 
 async function main() {
   const handle = await startWorkerProcess();
+  logWorkerEvent("info", "worker.process.started", {
+    mode: handle.runtime.mode,
+    registeredJobs: handle.runtime.registeredJobs
+  });
   let shuttingDown = false;
 
   const shutdown = async (signal: string) => {
@@ -15,6 +19,9 @@ async function main() {
       signal
     });
     await handle.stop();
+    logWorkerEvent("info", "worker.process.stopped", {
+      signal
+    });
     process.exitCode = 0;
   };
 

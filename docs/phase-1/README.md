@@ -11,6 +11,7 @@ Artifacts:
 - [Local Developer Runbook](./local-dev-runbook.md)
 - [Environment And Secret Matrix](./environment-matrix.md)
 - [Deployment Baseline](./deployment-baseline.md)
+- [Observability Baseline](./observability-baseline.md)
 - [Local Postgres Runbook](./local-postgres-runbook.md)
 - [Decisions](./decisions/README.md)
 

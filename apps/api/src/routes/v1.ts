@@ -1,8 +1,8 @@
 import type { FastifyPluginAsync } from "fastify";
 
 import type { ApiAuthService } from "../auth/service";
+import type { ApiHealthService } from "../health";
 import { authRoutes } from "./auth";
-import { getHealthSnapshot } from "./health";
 import { jobRoutes } from "./jobs";
 import { workspaceRoutes } from "./workspace";
 import type { PlatformJobQueueService } from "../queue/service";
@@ -10,7 +10,7 @@ import type { WorkspaceBootstrapService } from "../workspace/service";
 
 export interface V1RoutesOptions {
   authService: ApiAuthService;
-  now?: () => Date;
+  healthService: ApiHealthService;
   platformJobQueueService: PlatformJobQueueService;
   workspaceBootstrapService: WorkspaceBootstrapService;
 }
@@ -19,10 +19,16 @@ export const v1Routes: FastifyPluginAsync<V1RoutesOptions> = async (
   app,
   options
 ) => {
-  const now = options.now ?? (() => new Date());
-
   app.get("/health", () => {
-    return getHealthSnapshot(now);
+    return options.healthService.getLivenessSnapshot();
+  });
+
+  app.get("/ready", async (_request, reply) => {
+    const snapshot = await options.healthService.getReadinessSnapshot();
+
+    reply.status(snapshot.status === "ok" ? 200 : 503);
+
+    return snapshot;
   });
 
   await app.register(authRoutes, {

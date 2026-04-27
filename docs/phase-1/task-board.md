@@ -20,9 +20,9 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 ## Current Checkpoint
 
-Current milestone: `M5 Delivery Baseline`
+Current milestone: `Phase 1 complete`
 
-Current recommended starting task: `P1-46`
+Current recommended starting task: `none`
 
 Critical path active task: `none`
 
@@ -398,7 +398,7 @@ Next action: use the checked-in EAS build profiles, backend `start` commands, an
 
 ## P1-46 Add platform observability baseline
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-17`, `P1-18`, `P1-43`
 
@@ -406,7 +406,7 @@ Deliverable: structured logging, service health checks, and minimal error visibi
 
 Done when: client, API, and worker failures are inspectable without attaching a debugger
 
-Next action: add shared logging conventions and service health endpoints
+Next action: carry the shared health, logging, and visible fallback baseline into the next phase of product work
 
 ## Phase 1 Completion Checklist
 

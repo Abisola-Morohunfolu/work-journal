@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { buildApiApp } from "./app";
+import type { ApiHealthService } from "./health";
 import type { PlatformJobQueueService } from "./queue/service";
 import type { WorkspaceBootstrapService } from "./workspace/service";
 
@@ -50,6 +51,37 @@ async function createApp() {
   return app;
 }
 
+function createHealthService(
+  status: "error" | "ok" = "ok"
+): ApiHealthService {
+  return {
+    getLivenessSnapshot: () => ({
+      kind: "live",
+      service: "api",
+      status: "ok",
+      timestamp: "2026-04-23T08:30:00.000Z"
+    }),
+    getReadinessSnapshot: () =>
+      Promise.resolve({
+        checks: {
+          database: {
+            detail:
+              status === "ok" ? "database reachable" : "database unavailable",
+            status
+          },
+          queue: {
+            detail: "queue client started",
+            status: "ok"
+          }
+        },
+        kind: "ready",
+        service: "api",
+        status,
+        timestamp: "2026-04-23T08:30:00.000Z"
+      })
+  };
+}
+
 const appsUnderTest: Awaited<ReturnType<typeof buildApiApp>>[] = [];
 
 afterEach(async () => {
@@ -71,6 +103,7 @@ describe("buildApiApp", () => {
 
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({
+      kind: "live",
       service: "api",
       status: "ok",
       timestamp: "2026-04-23T08:30:00.000Z"
@@ -87,10 +120,100 @@ describe("buildApiApp", () => {
 
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({
+      kind: "live",
       service: "api",
       status: "ok",
       timestamp: "2026-04-23T08:30:00.000Z"
     });
+  });
+
+  it("serves the readiness endpoint", async () => {
+    const app = await createApp();
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/ready"
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      checks: {
+        database: {
+          detail: "database reachable",
+          status: "ok"
+        },
+        queue: {
+          detail: "queue client started",
+          status: "ok"
+        }
+      },
+      kind: "ready",
+      service: "api",
+      status: "ok",
+      timestamp: "2026-04-23T08:30:00.000Z"
+    });
+  });
+
+  it("returns a failing readiness status when a dependency is unavailable", async () => {
+    const app = await buildApiApp({
+      healthService: createHealthService("error"),
+      now: fixedNow,
+      platformJobQueueService: {
+        enqueueClusterRefreshJob: () => Promise.resolve("job_cluster_refresh_1"),
+        enqueueConnectionSyncJob: () => Promise.resolve("job_connection_sync_1"),
+        enqueueSampleJob: () => Promise.resolve("job_sample_1"),
+        enqueueSummaryGenerateJob: () => Promise.resolve("job_summary_generate_1")
+      },
+      workspaceBootstrapService: createWorkspaceBootstrapService()
+    });
+
+    appsUnderTest.push(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/v1/ready"
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toEqual({
+      checks: {
+        database: {
+          detail: "database unavailable",
+          status: "error"
+        },
+        queue: {
+          detail: "queue client started",
+          status: "ok"
+        }
+      },
+      kind: "ready",
+      service: "api",
+      status: "error",
+      timestamp: "2026-04-23T08:30:00.000Z"
+    });
+  });
+
+  it("returns a request id on unexpected route failures", async () => {
+    const app = await createApp();
+
+    app.get("/boom", () => {
+      throw new Error("boom");
+    });
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/boom"
+    });
+    const payload = response.json<{
+      message: string;
+      requestId: string;
+    }>();
+
+    expect(response.statusCode).toBe(500);
+    expect(payload).toMatchObject({
+      message: "Internal server error"
+    });
+    expect(payload.requestId).toEqual(expect.any(String));
   });
 
   it("protects the auth session route without a bearer token", async () => {

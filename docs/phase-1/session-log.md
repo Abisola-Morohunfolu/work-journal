@@ -939,3 +939,65 @@ Decisions made:
 Next action:
 
 - start `P1-46 Add platform observability baseline`
+
+## Session Checkpoint
+
+Date: April 24, 2026
+
+Tasks finished:
+
+- `P1-46 Add platform observability baseline`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `apps/api/src/app.test.ts`
+- `apps/api/src/app.ts`
+- `apps/api/src/health.ts`
+- `apps/api/src/index.ts`
+- `apps/api/src/logging.ts`
+- `apps/api/src/routes/v1.ts`
+- `apps/api/src/server.ts`
+- `apps/mobile/app/_layout.tsx`
+- `apps/mobile/app/sign-in.tsx`
+- `apps/mobile/src/components/shell.tsx`
+- `apps/mobile/src/observability/error-boundary.tsx`
+- `apps/mobile/src/observability/logging.ts`
+- `apps/mobile/src/session/placeholder-session.test.ts`
+- `apps/mobile/src/session/placeholder-session.tsx`
+- `apps/mobile/src/session/session-state.ts`
+- `apps/worker/src/index.ts`
+- `docs/phase-1/README.md`
+- `docs/phase-1/observability-baseline.md`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm --dir apps/api test`
+- `pnpm --dir apps/api typecheck`
+- `pnpm --dir apps/api lint`
+- `pnpm --dir apps/mobile test`
+- `pnpm --dir apps/mobile typecheck`
+- `pnpm --dir apps/mobile lint`
+- `pnpm --dir apps/mobile build`
+- `pnpm --dir apps/worker test`
+- `pnpm --dir apps/worker typecheck`
+- `pnpm --dir apps/worker lint`
+
+Decisions made:
+
+- treat JSON logs plus explicit event names as the minimum shared observability contract across API, worker, and client instead of introducing a hosted logging vendor in Phase 1
+- keep API health split into liveness and readiness so dependency checks can fail independently without changing the root process-up signal
+- make client bootstrap failures visible in both the console and the signed-in shell state so local and staging auth issues are inspectable without attaching a debugger
+
+Next action:
+
+- Phase 1 complete; prepare the next phase task board before resuming implementation work

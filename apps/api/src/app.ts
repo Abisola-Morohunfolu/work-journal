@@ -1,12 +1,13 @@
-import Fastify from "fastify";
+import Fastify, { type FastifyError } from "fastify";
 
 import { getApiAuthRuntimeConfig } from "./auth/config";
 import { createApiAuthService } from "./auth/service";
+import { createApiHealthService, type ApiHealthService } from "./health";
+import { createApiFastifyLoggerOptions } from "./logging";
 import {
   createInMemoryPlatformJobQueueService,
   type PlatformJobQueueService
 } from "./queue/service";
-import { getHealthSnapshot } from "./routes/health";
 import { v1Routes } from "./routes/v1";
 import {
   createInMemoryWorkspaceBootstrapService,
@@ -15,6 +16,7 @@ import {
 
 export interface BuildApiAppOptions {
   env?: NodeJS.ProcessEnv;
+  healthService?: ApiHealthService;
   logger?: boolean;
   now?: () => Date;
   platformJobQueueService?: PlatformJobQueueService;
@@ -32,22 +34,52 @@ export async function buildApiApp(options: BuildApiAppOptions = {}) {
   const platformJobQueueService =
     options.platformJobQueueService ??
     createInMemoryPlatformJobQueueService();
-  const app = Fastify({
-    logger: options.logger ?? false
-  });
+  const healthService =
+    options.healthService ?? createApiHealthService({ now });
+  const logger = createApiFastifyLoggerOptions(options.logger ?? false);
+  const app = logger ? Fastify({ logger }) : Fastify();
 
   app.get("/health", () => {
-    return getHealthSnapshot(now);
+    return healthService.getLivenessSnapshot();
+  });
+
+  app.get("/ready", async (_request, reply) => {
+    const snapshot = await healthService.getReadinessSnapshot();
+
+    reply.status(snapshot.status === "ok" ? 200 : 503);
+
+    return snapshot;
   });
 
   await authService.register(app);
 
+  app.setErrorHandler((error: FastifyError, request, reply) => {
+    request.log.error(
+      {
+        err: error,
+        event: "api.request.failed",
+        requestId: request.id
+      },
+      "request failed"
+    );
+
+    const statusCode =
+      typeof error.statusCode === "number" && error.statusCode >= 400
+        ? error.statusCode
+        : 500;
+
+    void reply.status(statusCode).send({
+      message: statusCode >= 500 ? "Internal server error" : error.message,
+      requestId: request.id
+    });
+  });
+
   app.register(v1Routes, {
     authService,
+    healthService,
     platformJobQueueService,
     workspaceBootstrapService,
-    prefix: "/api/v1",
-    now
+    prefix: "/api/v1"
   });
 
   return app;

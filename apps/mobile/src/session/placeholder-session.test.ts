@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { getMobileAuthRuntimeConfig } from "./auth-config";
 import {
   applyResolvedAuthSession,
+  createBootstrapFallbackSession,
   createDevelopmentSession,
   defaultPlaceholderSession,
   resolveInitialHref
@@ -42,5 +43,22 @@ describe("placeholder session", () => {
     expect(resolved.user.id).toBe("user_local_maya");
     expect(resolved.workspace.name).toBe("Maya Adeyemi's Work Journal");
     expect(resolved.workspace.syncStatus).toBe("Workspace bootstrapped from API");
+    expect(resolved.lastErrorMessage).toBeNull();
+  });
+
+  it("keeps bootstrap failures visible in the shell state", () => {
+    const runtimeConfig = getMobileAuthRuntimeConfig();
+    const session = createDevelopmentSession(runtimeConfig);
+    const fallback = createBootstrapFallbackSession(
+      session,
+      "Workspace bootstrap unavailable",
+      "Unable to reach the API bootstrap flow."
+    );
+
+    expect(fallback.status).toBe("signed-in");
+    expect(fallback.workspace.syncStatus).toBe("Workspace bootstrap unavailable");
+    expect(fallback.lastErrorMessage).toBe(
+      "Unable to reach the API bootstrap flow."
+    );
   });
 });

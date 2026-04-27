@@ -10,6 +10,7 @@ export type PlaceholderSessionStatus = "loading" | "signed-in" | "signed-out";
 
 export interface PlaceholderSession {
   getAccessToken: () => Promise<string | null>;
+  lastErrorMessage: string | null;
   mode: MobileAuthMode;
   signInDevelopment: (details?: {
     email?: string;
@@ -38,6 +39,7 @@ export function createSignedOutPlaceholderSession(
 ): PlaceholderSession {
   return {
     getAccessToken: () => Promise.resolve(null),
+    lastErrorMessage: null,
     mode,
     signInDevelopment: () => Promise.resolve(),
     signOut: () => Promise.resolve(),
@@ -65,6 +67,7 @@ export function createDevelopmentSession(
 
   return {
     getAccessToken: () => Promise.resolve(runtimeConfig.developmentBearerToken),
+    lastErrorMessage: null,
     mode: "development",
     signInDevelopment: () => Promise.resolve(),
     signOut: () => Promise.resolve(),
@@ -103,6 +106,7 @@ export function createClerkSession(
 ): PlaceholderSession {
   return {
     getAccessToken: () => Promise.resolve(null),
+    lastErrorMessage: null,
     mode: "clerk",
     signInDevelopment: () => Promise.resolve(),
     signOut: () => Promise.resolve(),
@@ -126,6 +130,7 @@ export function createLoadingSession(
 ): PlaceholderSession {
   return {
     ...session,
+    lastErrorMessage: null,
     status: "loading",
     workspace: {
       ...session.workspace,
@@ -136,10 +141,12 @@ export function createLoadingSession(
 
 export function createBootstrapFallbackSession(
   session: PlaceholderSession,
-  syncStatus = "Workspace bootstrap unavailable"
+  syncStatus = "Workspace bootstrap unavailable",
+  lastErrorMessage = "Unable to load workspace from the API."
 ): PlaceholderSession {
   return {
     ...session,
+    lastErrorMessage,
     status: "signed-in",
     workspace: {
       ...session.workspace,
@@ -156,6 +163,7 @@ export function applyResolvedAuthSession(
 
   return {
     ...session,
+    lastErrorMessage: null,
     status: "signed-in",
     user: {
       ...session.user,

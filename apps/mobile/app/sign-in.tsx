@@ -21,6 +21,11 @@ import {
   SurfaceCard
 } from "../src/components/shell";
 import { toViewStyle } from "../src/lib/native-styles";
+import {
+  formatClientErrorMessage,
+  logClientEvent,
+  serializeClientError
+} from "../src/observability/logging";
 import { usePlaceholderSession } from "../src/session/placeholder-session";
 
 const theme = workJournalLightTheme;
@@ -175,6 +180,10 @@ function ClerkSignInPanel() {
       });
 
       if (result.status !== "complete" || !result.createdSessionId) {
+        logClientEvent("warn", "client.auth.additional_verification_required", {
+          email: email.trim(),
+          status: result.status
+        });
         setErrorMessage(
           "Additional verification is required before this session can continue."
         );
@@ -186,8 +195,16 @@ function ClerkSignInPanel() {
       });
       router.replace("/(app)");
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Unable to sign in right now.";
+      const message = formatClientErrorMessage(
+        error,
+        "Unable to sign in right now."
+      );
+
+      logClientEvent("error", "client.auth.sign_in_failed", {
+        email: email.trim(),
+        error: serializeClientError(error)
+      });
+
       setErrorMessage(message);
     } finally {
       setIsSubmitting(false);
