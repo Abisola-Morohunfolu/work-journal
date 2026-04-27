@@ -812,3 +812,41 @@ Decisions made:
 Next action:
 
 - start `P1-43 Add CI baseline`
+
+## Session Checkpoint
+
+Date: April 27, 2026
+
+Tasks finished:
+
+- `P1-43 Add CI baseline`
+
+Task in progress:
+
+- none
+
+Blockers:
+
+- none
+
+Files created or changed:
+
+- `.github/workflows/ci.yml`
+- `docs/phase-1/task-board.md`
+- `docs/phase-1/session-log.md`
+
+Commands or scripts to rerun:
+
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+
+Decisions made:
+
+- keep the first CI workflow intentionally small and aligned to the root workspace scripts instead of introducing per-app workflow branching in Phase 1
+- run the baseline on both `pull_request` and pushes to `main` and `master`
+- use Node from `.nvmrc` and pin `pnpm` in the workflow so local and CI expectations stay aligned
+
+Next action:
+
+- start `P1-44 Add environment and secret management docs`

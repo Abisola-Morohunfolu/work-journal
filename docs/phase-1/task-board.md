@@ -22,7 +22,7 @@ Only one task on the critical path should be marked `IN_PROGRESS` at a time.
 
 Current milestone: `M5 Delivery Baseline`
 
-Current recommended starting task: `P1-43`
+Current recommended starting task: `P1-44`
 
 Critical path active task: `none`
 
@@ -362,7 +362,7 @@ Next action: use the consolidated local workflow as the operator baseline for CI
 
 ## P1-43 Add CI baseline
 
-Status: `TODO`
+Status: `DONE`
 
 Depends on: `P1-10`, `P1-11`, `P1-15`, `P1-16`, `P1-17`, `P1-18`
 
@@ -370,7 +370,7 @@ Deliverable: CI workflow for install, lint, typecheck, and test
 
 Done when: pull requests can run the baseline validation suite automatically
 
-Next action: define the minimum required checks and wire them into CI
+Next action: use the CI command baseline as the validation source when documenting environment ownership in `P1-44`
 
 ## P1-44 Add environment and secret management docs
 
@@ -419,4 +419,4 @@ Next action: add shared logging conventions and service health endpoints
 - [x] mobile shell works for an authenticated user through the universal client
 - [x] API connects to Postgres
 - [x] worker can process sample jobs
-- [ ] CI validates the repo
+- [x] CI validates the repo
